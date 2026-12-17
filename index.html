@@ -3,37 +3,37 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#081b12">
 <title>VERDE | CANTIERI</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none}
 body{font-family:Arial,sans-serif;background:#081b12;color:white}
-button{font-family:inherit;cursor:pointer}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 #app{height:100dvh;height:100svh;display:flex;flex-direction:column}
 header{height:65px;flex-shrink:0;background:#092219;display:flex;align-items:center;padding:0 17px;justify-content:space-between}
 .brand small{font-size:10px;letter-spacing:2px;color:#b9cbbf}
 .brand strong{display:block;font-size:19px;margin-top:3px}
 #date{font-size:12px;color:#c5d5c9}
-main{position:relative;flex:1;min-height:0;background:#101b15;overflow:hidden}
-video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+main{position:relative;flex:1;min-height:0;background:#101b15;overflow:hidden;touch-action:none}
+video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;touch-action:none}
 #message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:#14251c;z-index:3}
 #message button{margin-top:18px}
 .pill{background:#071b13cc;padding:9px 13px;border-radius:25px;font-size:13px}
-.topinfo{position:absolute;top:14px;left:13px;right:13px;display:flex;justify-content:space-between;z-index:2}
-.zoom-area{position:absolute;bottom:18px;left:0;right:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
-.zoom-buttons{display:flex;gap:10px;align-items:center;background:#071b13cc;padding:7px 12px;border-radius:30px}
+.topinfo{position:absolute;top:14px;left:13px;right:13px;display:flex;justify-content:space-between;z-index:2;pointer-events:none}
+.zoom-area{position:absolute;bottom:18px;left:0;right:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
+.zoom-buttons{display:flex;gap:10px;align-items:center;background:#071b13cc;padding:7px 12px;border-radius:30px;pointer-events:auto}
 .zoom-buttons button{width:43px;height:38px;border:0;border-radius:50%;background:transparent;color:white;font-size:14px}
 .zoom-buttons button.active{background:#d9e8cf;color:#13271c;font-weight:bold}
-#zoomRange{width:65%;accent-color:#d9e8cf}
-.bottom{background:#092219;padding:10px 15px calc(12px + env(safe-area-inset-bottom));flex-shrink:0}
+#zoomRange{width:65%;accent-color:#d9e8cf;pointer-events:auto;touch-action:pan-x}
+.bottom{background:#092219;padding:10px 15px calc(12px + env(safe-area-inset-bottom));flex-shrink:0;touch-action:pan-y}
 .controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;min-height:76px}
 .galleryButton{border:0;background:transparent;color:white;text-align:left;font-size:14px;padding:0}
 .galleryButton img{width:52px;height:48px;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px}
 .shutter{width:72px;height:72px;border-radius:50%;border:5px solid white;background:white;box-shadow:inset 0 0 0 3px #183629;justify-self:center}
 .finish{border:0;border-radius:35px;background:#08734d;color:white;font-size:13px;font-weight:bold;padding:14px 7px;min-height:55px}
-#strip{display:flex;gap:8px;overflow-x:auto;margin-top:8px}
+#strip{display:flex;gap:8px;overflow-x:auto;margin-top:8px;touch-action:pan-x}
 .thumb{position:relative;flex:0 0 66px;height:66px}
 .thumb img{width:100%;height:100%;object-fit:cover;border-radius:7px}
 .thumb button{position:absolute;right:2px;top:2px;border:0;border-radius:50%;width:21px;height:21px;background:white;color:#111;font-weight:bold}
@@ -41,7 +41,7 @@ video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
 #galleryView,#viewer{display:none;position:fixed;inset:0;background:#081b12;z-index:5;flex-direction:column;padding:20px;padding-top:calc(20px + env(safe-area-inset-top))}
 .viewHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .viewHeader button,.viewerClose{border:0;border-radius:25px;padding:11px 16px;background:#294637;color:white}
-#albumGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;overflow:auto}
+#albumGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;overflow:auto;touch-action:pan-y}
 #albumGrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
 #viewer{background:#000;align-items:center;justify-content:center}
 #viewer img{max-width:100%;max-height:80%;object-fit:contain}
@@ -59,7 +59,7 @@ video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
 <div id="date"></div>
 </header>
 
-<main>
+<main id="cameraArea">
 <video id="camera" autoplay playsinline muted></video>
 
 <div id="message">
@@ -88,9 +88,7 @@ video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
 
 <section class="bottom">
 <div class="controls">
-<button class="galleryButton" id="openGallery">
-<span id="galleryLabel">▣ Galleria</span>
-</button>
+<button class="galleryButton" id="openGallery">▣ Galleria</button>
 <button class="shutter" id="shot" aria-label="Scatta fotografia"></button>
 <button class="finish" id="finish">TERMINA<br>SOPRALLUOGO</button>
 </div>
@@ -119,12 +117,16 @@ const message=document.getElementById('message');
 const status=document.getElementById('status');
 const count=document.getElementById('count');
 const strip=document.getElementById('strip');
+const cameraArea=document.getElementById('cameraArea');
 const photos=[];
 let stream=null;
+let track=null;
 let currentPhoto=-1;
 let zoom=1;
-let track=null;
 let zoomCapabilities=null;
+let initialPinchDistance=0;
+let initialZoom=1;
+let pinchActive=false;
 
 document.getElementById('date').textContent=
 new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'});
@@ -147,43 +149,71 @@ async function startCamera(){
   status.textContent='Fotocamera non disponibile: '+e.message;
  }
 }
-
 document.getElementById('start').onclick=startCamera;
 
 async function setZoom(value){
- zoom=value;
- document.getElementById('zoomRange').value=value;
+ zoom=Math.max(0.5,Math.min(3,value));
+ document.getElementById('zoomRange').value=zoom;
  document.querySelectorAll('[data-zoom]').forEach(button=>{
-  button.classList.toggle('active',Number(button.dataset.zoom)===value);
+  button.classList.toggle('active',Number(button.dataset.zoom)===zoom);
  });
- if(track&&zoomCapabilities){
-  const actual=Math.min(zoomCapabilities.max,Math.max(zoomCapabilities.min,value));
+ if(track&&zoomCapabilities&&zoom>=zoomCapabilities.min&&zoom<=zoomCapabilities.max){
   try{
-   await track.applyConstraints({advanced:[{zoom:actual}]});
-   status.textContent='Zoom '+value.toFixed(1)+'×';
-  }catch(e){
-   digitalZoom(value);
-  }
- }else{
-  digitalZoom(value);
+   await track.applyConstraints({advanced:[{zoom:zoom}]});
+   video.style.transform='none';
+   status.textContent='Zoom '+zoom.toFixed(1)+'×';
+   return;
+  }catch(e){}
  }
+ digitalZoom(zoom);
 }
 
 function digitalZoom(value){
+ const visualZoom=Math.max(1,value);
+ video.style.transform='scale('+visualZoom+')';
  video.style.transformOrigin='center center';
- video.style.transform='scale('+Math.max(1,value)+')';
- if(value<1){
-  status.textContent='Zoom 0,5× non disponibile con questa fotocamera';
- }else{
-  status.textContent='Zoom digitale '+value.toFixed(1)+'×';
- }
+ status.textContent=value<1?'Grandangolo 0,5× simulato':'Zoom digitale '+value.toFixed(1)+'×';
 }
 
 document.querySelectorAll('[data-zoom]').forEach(button=>{
  button.onclick=()=>setZoom(Number(button.dataset.zoom));
 });
+document.getElementById('zoomRange').addEventListener('input',e=>{
+ setZoom(Number(e.target.value));
+});
 
-document.getElementById('zoomRange').oninput=e=>setZoom(Number(e.target.value));
+function distance(touches){
+ return Math.hypot(
+  touches[0].clientX-touches[1].clientX,
+  touches[0].clientY-touches[1].clientY
+ );
+}
+
+cameraArea.addEventListener('touchstart',e=>{
+ if(e.touches.length===2){
+  e.preventDefault();
+  pinchActive=true;
+  initialPinchDistance=distance(e.touches);
+  initialZoom=zoom;
+ }
+},{passive:false});
+
+cameraArea.addEventListener('touchmove',e=>{
+ if(e.touches.length===2&&pinchActive){
+  e.preventDefault();
+  const factor=distance(e.touches)/initialPinchDistance;
+  const next=Math.max(0.5,Math.min(3,initialZoom*factor));
+  setZoom(Math.round(next*10)/10);
+ }
+},{passive:false});
+
+cameraArea.addEventListener('touchend',e=>{
+ if(e.touches.length<2)pinchActive=false;
+},{passive:false});
+
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
 
 document.getElementById('shot').onclick=()=>{
  if(!stream){status.textContent='Attiva prima la fotocamera';return;}
@@ -206,7 +236,7 @@ document.getElementById('shot').onclick=()=>{
 
 function renderPhotos(){
  count.textContent=photos.length;
- document.getElementById('galleryLabel').textContent='▣ '+photos.length+' foto';
+ document.getElementById('openGallery').textContent='▣ '+photos.length+' foto';
  strip.innerHTML='';
  const album=document.getElementById('albumGrid');
  album.innerHTML='';
@@ -237,20 +267,16 @@ function showPhoto(index){
  document.getElementById('largeImage').src=photos[index].url;
  document.getElementById('viewer').style.display='flex';
 }
-
 document.getElementById('openGallery').onclick=()=>{
  document.getElementById('galleryView').style.display='flex';
  renderPhotos();
 };
-
 document.getElementById('closeGallery').onclick=()=>{
  document.getElementById('galleryView').style.display='none';
 };
-
 document.getElementById('closeViewer').onclick=()=>{
  document.getElementById('viewer').style.display='none';
 };
-
 document.getElementById('deletePhoto').onclick=()=>{
  if(currentPhoto<0)return;
  URL.revokeObjectURL(photos[currentPhoto].url);
