@@ -1,0 +1,173 @@
+
+
+<!DOCTYPE html>
+
+<html lang="it">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#14251d">
+
+<title>VERDE | CANTIERI</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#14251d;color:#fff;font-family:Arial,sans-serif}
+
+header{padding:22px 18px;background:#1d3529}
+
+header small{color:#b6cbbd;letter-spacing:2px}
+
+h1{font-size:25px;margin:9px 0 0}
+
+main{padding:18px;max-width:600px;margin:auto}
+
+h2{font-size:22px;margin:8px 0}
+
+p{color:#b9c9bf}
+
+video{width:100%;background:#080d0a;border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+
+button{width:100%;padding:17px;margin-top:13px;border:0;border-radius:10px;font-weight:bold;font-size:15px}
+
+.primary{background:#a9c49d;color:#14251d}
+
+.secondary{background:#30483a;color:white}
+
+#status{font-size:14px;margin:12px 0}
+
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}
+
+#gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<small>CITTÀ DI VENEZIA</small>
+
+<h1>VERDE | CANTIERI</h1>
+
+</header>
+
+<main>
+
+<h2>Nuovo sopralluogo</h2>
+
+<p id="date"></p>
+
+<video id="camera" autoplay playsinline muted></video>
+
+<button class="secondary" id="start">ATTIVA FOTOCAMERA</button>
+
+<button class="primary" id="shot">SCATTA FOTOGRAFIA</button>
+
+<p id="status">0 foto acquisite</p>
+
+<div id="gallery"></div>
+
+<button class="secondary" id="stop">TERMINA SOPRALLUOGO</button>
+
+<p>Archivio Google Drive: collegamento da configurare.</p>
+
+</main>
+
+<script>
+
+const video=document.getElementById('camera');
+
+const status=document.getElementById('status');
+
+const gallery=document.getElementById('gallery');
+
+let stream=null;
+
+let photos=[];
+
+document.getElementById('date').textContent=
+
+new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'});
+
+document.getElementById('start').onclick=async()=>{
+
+ try{
+
+  stream=await navigator.mediaDevices.getUserMedia({
+
+   video:{facingMode:{ideal:'environment'}},
+
+   audio:false
+
+  });
+
+  video.srcObject=stream;
+
+  await video.play();
+
+  status.textContent='Fotocamera attiva · 0 foto acquisite';
+
+ }catch(e){
+
+  status.textContent='Impossibile attivare la fotocamera: '+e.message;
+
+ }
+
+};
+
+document.getElementById('shot').onclick=()=>{
+
+ if(!stream){status.textContent='Attiva prima la fotocamera';return;}
+
+ const canvas=document.createElement('canvas');
+
+ canvas.width=video.videoWidth;
+
+ canvas.height=video.videoHeight;
+
+ canvas.getContext('2d').drawImage(video,0,0);
+
+ canvas.toBlob(blob=>{
+
+  if(!blob)return;
+
+  photos.push(blob);
+
+  const img=document.createElement('img');
+
+  img.src=URL.createObjectURL(blob);
+
+  gallery.prepend(img);
+
+  status.textContent=photos.length+' foto acquisite';
+
+ },'image/jpeg',0.85);
+
+};
+
+document.getElementById('stop').onclick=()=>{
+
+ if(stream)stream.getTracks().forEach(track=>track.stop());
+
+ stream=null;
+
+ video.srcObject=null;
+
+ status.textContent='Sopralluogo terminato · '+photos.length+' foto acquisite';
+
+};
+
+</script>
+
+</body>
+
+</html>
