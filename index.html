@@ -1,173 +1,181 @@
 
-
 <!DOCTYPE html>
-
 <html lang="it">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="theme-color" content="#14251d">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#092219">
 <title>VERDE | CANTIERI</title>
-
 <style>
-
 *{box-sizing:border-box}
-
-body{margin:0;background:#14251d;color:#fff;font-family:Arial,sans-serif}
-
-header{padding:22px 18px;background:#1d3529}
-
-header small{color:#b6cbbd;letter-spacing:2px}
-
-h1{font-size:25px;margin:9px 0 0}
-
-main{padding:18px;max-width:600px;margin:auto}
-
-h2{font-size:22px;margin:8px 0}
-
-p{color:#b9c9bf}
-
-video{width:100%;background:#080d0a;border-radius:14px;aspect-ratio:4/3;object-fit:cover}
-
-button{width:100%;padding:17px;margin-top:13px;border:0;border-radius:10px;font-weight:bold;font-size:15px}
-
-.primary{background:#a9c49d;color:#14251d}
-
-.secondary{background:#30483a;color:white}
-
-#status{font-size:14px;margin:12px 0}
-
-#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}
-
-#gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
-
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Arial,sans-serif;background:#071b13;color:white}
+#app{height:100dvh;height:100svh;display:flex;flex-direction:column}
+header{height:76px;flex-shrink:0;background:#092219;display:flex;align-items:center;padding:0 18px;gap:14px;z-index:2}
+.brand{font-size:12px;letter-spacing:1px;color:#c5d5c9}
+.brand strong{display:block;font-size:21px;color:white;letter-spacing:0;margin-top:4px}
+main{position:relative;flex:1;min-height:0;background:#101b15}
+video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+#cameraMessage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:#15251c;color:#d4e2d7}
+#cameraMessage button{margin-top:18px}
+.topinfo{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;z-index:1}
+.pill{background:#071b13cc;padding:10px 14px;border-radius:30px;font-size:14px}
+.bottom{background:#092219;padding:12px 15px calc(14px + env(safe-area-inset-bottom));flex-shrink:0}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;min-height:88px}
+.galleryButton{border:0;background:transparent;color:white;text-align:left;font-size:15px}
+.galleryButton img{width:55px;height:55px;object-fit:cover;border-radius:9px;display:block;margin-bottom:5px}
+.shutter{width:76px;height:76px;border-radius:50%;border:5px solid white;background:#fff;box-shadow:inset 0 0 0 3px #183629;justify-self:center}
+.finish{border:0;border-radius:40px;background:#08734d;color:white;font-size:15px;font-weight:bold;padding:16px 10px;min-height:60px}
+#strip{display:flex;gap:9px;overflow-x:auto;margin-top:12px;min-height:0}
+.thumb{position:relative;flex:0 0 82px;height:82px}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.thumb button{position:absolute;right:3px;top:3px;border:0;border-radius:50%;width:23px;height:23px;background:white;color:#111;font-weight:bold}
+#status{font-size:12px;color:#b9cbbf;margin:8px 0 0;text-align:center}
+button{cursor:pointer}
+#viewer{display:none;position:fixed;inset:0;background:#000e;z-index:5;align-items:center;justify-content:center;padding:20px}
+#viewer img{max-width:100%;max-height:85%;object-fit:contain}
+#viewer button{position:absolute;top:30px;right:20px;border:0;border-radius:30px;padding:12px 18px;background:white;color:#111}
 </style>
-
 </head>
-
 <body>
-
+<div id="app">
 <header>
-
-<small>CITTÀ DI VENEZIA</small>
-
-<h1>VERDE | CANTIERI</h1>
-
+<div>
+<div class="brand">CITTÀ DI VENEZIA</div>
+<strong>VERDE | CANTIERI</strong>
+</div>
 </header>
 
 <main>
-
-<h2>Nuovo sopralluogo</h2>
-
-<p id="date"></p>
-
 <video id="camera" autoplay playsinline muted></video>
 
-<button class="secondary" id="start">ATTIVA FOTOCAMERA</button>
+<div id="cameraMessage">
+<div>
+<strong>NUOVO SOPRALLUOGO</strong>
+<p>Attiva la fotocamera per iniziare</p>
+<button class="finish" id="start">ATTIVA FOTOCAMERA</button>
+</div>
+</div>
 
-<button class="primary" id="shot">SCATTA FOTOGRAFIA</button>
-
-<p id="status">0 foto acquisite</p>
-
-<div id="gallery"></div>
-
-<button class="secondary" id="stop">TERMINA SOPRALLUOGO</button>
-
-<p>Archivio Google Drive: collegamento da configurare.</p>
-
+<div class="topinfo">
+<div class="pill" id="date"></div>
+<div class="pill">● <span id="count">0</span> foto</div>
+</div>
 </main>
 
+<section class="bottom">
+<div class="controls">
+<button class="galleryButton" id="openGallery">
+<span id="galleryLabel">▣ 0 foto</span>
+</button>
+<button class="shutter" id="shot" aria-label="Scatta fotografia"></button>
+<button class="finish" id="finish">✓ Termina<br>sopralluogo</button>
+</div>
+<div id="strip"></div>
+<div id="status">Le fotografie restano temporaneamente in questa sessione.</div>
+</section>
+</div>
+
+<div id="viewer">
+<button id="closeViewer">CHIUDI ✕</button>
+<img id="largeImage" alt="Foto del sopralluogo">
+</div>
+
 <script>
-
 const video=document.getElementById('camera');
-
+const message=document.getElementById('cameraMessage');
+const count=document.getElementById('count');
+const strip=document.getElementById('strip');
 const status=document.getElementById('status');
-
-const gallery=document.getElementById('gallery');
-
+const photos=[];
 let stream=null;
 
-let photos=[];
-
 document.getElementById('date').textContent=
-
 new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'});
 
-document.getElementById('start').onclick=async()=>{
-
+async function startCamera(){
  try{
-
   stream=await navigator.mediaDevices.getUserMedia({
-
    video:{facingMode:{ideal:'environment'}},
-
    audio:false
-
   });
-
   video.srcObject=stream;
-
   await video.play();
-
-  status.textContent='Fotocamera attiva · 0 foto acquisite';
-
+  message.style.display='none';
+  status.textContent='Fotocamera attiva';
  }catch(e){
-
   status.textContent='Impossibile attivare la fotocamera: '+e.message;
-
  }
+}
 
-};
+document.getElementById('start').onclick=startCamera;
 
 document.getElementById('shot').onclick=()=>{
-
- if(!stream){status.textContent='Attiva prima la fotocamera';return;}
-
+ if(!stream){
+  status.textContent='Attiva prima la fotocamera';
+  return;
+ }
  const canvas=document.createElement('canvas');
-
  canvas.width=video.videoWidth;
-
  canvas.height=video.videoHeight;
-
  canvas.getContext('2d').drawImage(video,0,0);
-
  canvas.toBlob(blob=>{
-
   if(!blob)return;
+  const url=URL.createObjectURL(blob);
+  photos.push({blob,url});
+  renderPhotos();
+  status.textContent='Fotografia acquisita';
+ },'image/jpeg',0.9);
+};
 
-  photos.push(blob);
-
+function renderPhotos(){
+ count.textContent=photos.length;
+ document.getElementById('galleryLabel').textContent='▣ '+photos.length+' foto';
+ strip.innerHTML='';
+ photos.forEach((photo,index)=>{
+  const item=document.createElement('div');
+  item.className='thumb';
   const img=document.createElement('img');
+  img.src=photo.url;
+  img.onclick=()=>showPhoto(photo.url);
+  const del=document.createElement('button');
+  del.textContent='×';
+  del.onclick=()=>{
+   URL.revokeObjectURL(photo.url);
+   photos.splice(index,1);
+   renderPhotos();
+  };
+  item.append(img,del);
+  strip.append(item);
+ });
+}
 
-  img.src=URL.createObjectURL(blob);
+function showPhoto(url){
+ document.getElementById('largeImage').src=url;
+ document.getElementById('viewer').style.display='flex';
+}
 
-  gallery.prepend(img);
-
-  status.textContent=photos.length+' foto acquisite';
-
- },'image/jpeg',0.85);
-
+document.getElementById('openGallery').onclick=()=>{
+ if(photos.length){
+  showPhoto(photos[photos.length-1].url);
+ }else{
+  status.textContent='Non hai ancora scattato fotografie';
+ }
 };
 
-document.getElementById('stop').onclick=()=>{
+document.getElementById('closeViewer').onclick=()=>{
+ document.getElementById('viewer').style.display='none';
+};
 
+document.getElementById('finish').onclick=()=>{
  if(stream)stream.getTracks().forEach(track=>track.stop());
-
  stream=null;
-
  video.srcObject=null;
-
- status.textContent='Sopralluogo terminato · '+photos.length+' foto acquisite';
-
+ message.style.display='flex';
+ message.innerHTML='<div><strong>SOPRALLUOGO TERMINATO</strong><p>'+photos.length+' fotografie acquisite</p><button class="finish" id="restart">NUOVO SOPRALLUOGO</button></div>';
+ document.getElementById('restart').onclick=startCamera;
+ status.textContent='Le foto non sono ancora state caricate su Google Drive.';
 };
-
 </script>
-
 </body>
-
 </html>
