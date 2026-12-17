@@ -4,52 +4,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#092219">
+<meta name="theme-color" content="#081b12">
 <title>VERDE | CANTIERI</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font-family:Arial,sans-serif;background:#071b13;color:white}
+body{font-family:Arial,sans-serif;background:#081b12;color:white}
+button{font-family:inherit;cursor:pointer}
 #app{height:100dvh;height:100svh;display:flex;flex-direction:column}
-header{height:76px;flex-shrink:0;background:#092219;display:flex;align-items:center;padding:0 18px;gap:14px;z-index:2}
-.brand{font-size:12px;letter-spacing:1px;color:#c5d5c9}
-.brand strong{display:block;font-size:21px;color:white;letter-spacing:0;margin-top:4px}
-main{position:relative;flex:1;min-height:0;background:#101b15}
+header{height:65px;flex-shrink:0;background:#092219;display:flex;align-items:center;padding:0 17px;justify-content:space-between}
+.brand small{font-size:10px;letter-spacing:2px;color:#b9cbbf}
+.brand strong{display:block;font-size:19px;margin-top:3px}
+#date{font-size:12px;color:#c5d5c9}
+main{position:relative;flex:1;min-height:0;background:#101b15;overflow:hidden}
 video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
-#cameraMessage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:#15251c;color:#d4e2d7}
-#cameraMessage button{margin-top:18px}
-.topinfo{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;z-index:1}
-.pill{background:#071b13cc;padding:10px 14px;border-radius:30px;font-size:14px}
-.bottom{background:#092219;padding:12px 15px calc(14px + env(safe-area-inset-bottom));flex-shrink:0}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;min-height:88px}
-.galleryButton{border:0;background:transparent;color:white;text-align:left;font-size:15px}
-.galleryButton img{width:55px;height:55px;object-fit:cover;border-radius:9px;display:block;margin-bottom:5px}
-.shutter{width:76px;height:76px;border-radius:50%;border:5px solid white;background:#fff;box-shadow:inset 0 0 0 3px #183629;justify-self:center}
-.finish{border:0;border-radius:40px;background:#08734d;color:white;font-size:15px;font-weight:bold;padding:16px 10px;min-height:60px}
-#strip{display:flex;gap:9px;overflow-x:auto;margin-top:12px;min-height:0}
-.thumb{position:relative;flex:0 0 82px;height:82px}
-.thumb img{width:100%;height:100%;object-fit:cover;border-radius:9px}
-.thumb button{position:absolute;right:3px;top:3px;border:0;border-radius:50%;width:23px;height:23px;background:white;color:#111;font-weight:bold}
-#status{font-size:12px;color:#b9cbbf;margin:8px 0 0;text-align:center}
-button{cursor:pointer}
-#viewer{display:none;position:fixed;inset:0;background:#000e;z-index:5;align-items:center;justify-content:center;padding:20px}
-#viewer img{max-width:100%;max-height:85%;object-fit:contain}
-#viewer button{position:absolute;top:30px;right:20px;border:0;border-radius:30px;padding:12px 18px;background:white;color:#111}
+#message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:#14251c;z-index:3}
+#message button{margin-top:18px}
+.pill{background:#071b13cc;padding:9px 13px;border-radius:25px;font-size:13px}
+.topinfo{position:absolute;top:14px;left:13px;right:13px;display:flex;justify-content:space-between;z-index:2}
+.zoom-area{position:absolute;bottom:18px;left:0;right:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
+.zoom-buttons{display:flex;gap:10px;align-items:center;background:#071b13cc;padding:7px 12px;border-radius:30px}
+.zoom-buttons button{width:43px;height:38px;border:0;border-radius:50%;background:transparent;color:white;font-size:14px}
+.zoom-buttons button.active{background:#d9e8cf;color:#13271c;font-weight:bold}
+#zoomRange{width:65%;accent-color:#d9e8cf}
+.bottom{background:#092219;padding:10px 15px calc(12px + env(safe-area-inset-bottom));flex-shrink:0}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;min-height:76px}
+.galleryButton{border:0;background:transparent;color:white;text-align:left;font-size:14px;padding:0}
+.galleryButton img{width:52px;height:48px;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px}
+.shutter{width:72px;height:72px;border-radius:50%;border:5px solid white;background:white;box-shadow:inset 0 0 0 3px #183629;justify-self:center}
+.finish{border:0;border-radius:35px;background:#08734d;color:white;font-size:13px;font-weight:bold;padding:14px 7px;min-height:55px}
+#strip{display:flex;gap:8px;overflow-x:auto;margin-top:8px}
+.thumb{position:relative;flex:0 0 66px;height:66px}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+.thumb button{position:absolute;right:2px;top:2px;border:0;border-radius:50%;width:21px;height:21px;background:white;color:#111;font-weight:bold}
+#status{font-size:11px;color:#b9cbbf;margin:8px 0 0;text-align:center}
+#galleryView,#viewer{display:none;position:fixed;inset:0;background:#081b12;z-index:5;flex-direction:column;padding:20px;padding-top:calc(20px + env(safe-area-inset-top))}
+.viewHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.viewHeader button,.viewerClose{border:0;border-radius:25px;padding:11px 16px;background:#294637;color:white}
+#albumGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;overflow:auto}
+#albumGrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
+#viewer{background:#000;align-items:center;justify-content:center}
+#viewer img{max-width:100%;max-height:80%;object-fit:contain}
+.viewerClose{position:absolute;top:calc(20px + env(safe-area-inset-top));right:20px}
+.viewerDelete{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));border:0;border-radius:25px;padding:14px 24px;background:#9c3333;color:white}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
-<div>
-<div class="brand">CITTÀ DI VENEZIA</div>
+<div class="brand">
+<small>CITTÀ DI VENEZIA</small>
 <strong>VERDE | CANTIERI</strong>
 </div>
+<div id="date"></div>
 </header>
 
 <main>
 <video id="camera" autoplay playsinline muted></video>
 
-<div id="cameraMessage">
+<div id="message">
 <div>
 <strong>NUOVO SOPRALLUOGO</strong>
 <p>Attiva la fotocamera per iniziare</p>
@@ -58,40 +71,63 @@ button{cursor:pointer}
 </div>
 
 <div class="topinfo">
-<div class="pill" id="date"></div>
-<div class="pill">● <span id="count">0</span> foto</div>
+<div class="pill">● FOTOCAMERA</div>
+<div class="pill"><span id="count">0</span> FOTO</div>
+</div>
+
+<div class="zoom-area">
+<div class="zoom-buttons">
+<button data-zoom="0.5">0,5×</button>
+<button data-zoom="1" class="active">1×</button>
+<button data-zoom="2">2×</button>
+<button data-zoom="3">3×</button>
+</div>
+<input id="zoomRange" type="range" min="0.5" max="3" step="0.1" value="1">
 </div>
 </main>
 
 <section class="bottom">
 <div class="controls">
 <button class="galleryButton" id="openGallery">
-<span id="galleryLabel">▣ 0 foto</span>
+<span id="galleryLabel">▣ Galleria</span>
 </button>
 <button class="shutter" id="shot" aria-label="Scatta fotografia"></button>
-<button class="finish" id="finish">✓ Termina<br>sopralluogo</button>
+<button class="finish" id="finish">TERMINA<br>SOPRALLUOGO</button>
 </div>
 <div id="strip"></div>
-<div id="status">Le fotografie restano temporaneamente in questa sessione.</div>
+<div id="status">Attiva la fotocamera per iniziare.</div>
 </section>
 </div>
 
+<div id="galleryView">
+<div class="viewHeader">
+<strong>FOTO SOPRALLUOGO</strong>
+<button id="closeGallery">CHIUDI ✕</button>
+</div>
+<div id="albumGrid"></div>
+</div>
+
 <div id="viewer">
-<button id="closeViewer">CHIUDI ✕</button>
-<img id="largeImage" alt="Foto del sopralluogo">
+<button class="viewerClose" id="closeViewer">CHIUDI ✕</button>
+<img id="largeImage" alt="Foto sopralluogo">
+<button class="viewerDelete" id="deletePhoto">ELIMINA FOTO</button>
 </div>
 
 <script>
 const video=document.getElementById('camera');
-const message=document.getElementById('cameraMessage');
+const message=document.getElementById('message');
+const status=document.getElementById('status');
 const count=document.getElementById('count');
 const strip=document.getElementById('strip');
-const status=document.getElementById('status');
 const photos=[];
 let stream=null;
+let currentPhoto=-1;
+let zoom=1;
+let track=null;
+let zoomCapabilities=null;
 
 document.getElementById('date').textContent=
-new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'});
+new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'});
 
 async function startCamera(){
  try{
@@ -101,24 +137,64 @@ async function startCamera(){
   });
   video.srcObject=stream;
   await video.play();
+  track=stream.getVideoTracks()[0];
+  const capabilities=track.getCapabilities?.();
+  zoomCapabilities=capabilities?.zoom||null;
   message.style.display='none';
   status.textContent='Fotocamera attiva';
+  setZoom(1);
  }catch(e){
-  status.textContent='Impossibile attivare la fotocamera: '+e.message;
+  status.textContent='Fotocamera non disponibile: '+e.message;
  }
 }
 
 document.getElementById('start').onclick=startCamera;
 
-document.getElementById('shot').onclick=()=>{
- if(!stream){
-  status.textContent='Attiva prima la fotocamera';
-  return;
+async function setZoom(value){
+ zoom=value;
+ document.getElementById('zoomRange').value=value;
+ document.querySelectorAll('[data-zoom]').forEach(button=>{
+  button.classList.toggle('active',Number(button.dataset.zoom)===value);
+ });
+ if(track&&zoomCapabilities){
+  const actual=Math.min(zoomCapabilities.max,Math.max(zoomCapabilities.min,value));
+  try{
+   await track.applyConstraints({advanced:[{zoom:actual}]});
+   status.textContent='Zoom '+value.toFixed(1)+'×';
+  }catch(e){
+   digitalZoom(value);
+  }
+ }else{
+  digitalZoom(value);
  }
+}
+
+function digitalZoom(value){
+ video.style.transformOrigin='center center';
+ video.style.transform='scale('+Math.max(1,value)+')';
+ if(value<1){
+  status.textContent='Zoom 0,5× non disponibile con questa fotocamera';
+ }else{
+  status.textContent='Zoom digitale '+value.toFixed(1)+'×';
+ }
+}
+
+document.querySelectorAll('[data-zoom]').forEach(button=>{
+ button.onclick=()=>setZoom(Number(button.dataset.zoom));
+});
+
+document.getElementById('zoomRange').oninput=e=>setZoom(Number(e.target.value));
+
+document.getElementById('shot').onclick=()=>{
+ if(!stream){status.textContent='Attiva prima la fotocamera';return;}
  const canvas=document.createElement('canvas');
  canvas.width=video.videoWidth;
  canvas.height=video.videoHeight;
- canvas.getContext('2d').drawImage(video,0,0);
+ const ctx=canvas.getContext('2d');
+ const scale=Math.max(1,zoom);
+ const w=canvas.width/scale;
+ const h=canvas.height/scale;
+ ctx.drawImage(video,(canvas.width-w)/2,(canvas.height-h)/2,w,h,0,0,canvas.width,canvas.height);
  canvas.toBlob(blob=>{
   if(!blob)return;
   const url=URL.createObjectURL(blob);
@@ -132,12 +208,14 @@ function renderPhotos(){
  count.textContent=photos.length;
  document.getElementById('galleryLabel').textContent='▣ '+photos.length+' foto';
  strip.innerHTML='';
+ const album=document.getElementById('albumGrid');
+ album.innerHTML='';
  photos.forEach((photo,index)=>{
-  const item=document.createElement('div');
-  item.className='thumb';
+  const thumb=document.createElement('div');
+  thumb.className='thumb';
   const img=document.createElement('img');
   img.src=photo.url;
-  img.onclick=()=>showPhoto(photo.url);
+  img.onclick=()=>showPhoto(index);
   const del=document.createElement('button');
   del.textContent='×';
   del.onclick=()=>{
@@ -145,32 +223,48 @@ function renderPhotos(){
    photos.splice(index,1);
    renderPhotos();
   };
-  item.append(img,del);
-  strip.append(item);
+  thumb.append(img,del);
+  strip.append(thumb);
+  const albumImg=document.createElement('img');
+  albumImg.src=photo.url;
+  albumImg.onclick=()=>showPhoto(index);
+  album.append(albumImg);
  });
 }
 
-function showPhoto(url){
- document.getElementById('largeImage').src=url;
+function showPhoto(index){
+ currentPhoto=index;
+ document.getElementById('largeImage').src=photos[index].url;
  document.getElementById('viewer').style.display='flex';
 }
 
 document.getElementById('openGallery').onclick=()=>{
- if(photos.length){
-  showPhoto(photos[photos.length-1].url);
- }else{
-  status.textContent='Non hai ancora scattato fotografie';
- }
+ document.getElementById('galleryView').style.display='flex';
+ renderPhotos();
+};
+
+document.getElementById('closeGallery').onclick=()=>{
+ document.getElementById('galleryView').style.display='none';
 };
 
 document.getElementById('closeViewer').onclick=()=>{
  document.getElementById('viewer').style.display='none';
 };
 
+document.getElementById('deletePhoto').onclick=()=>{
+ if(currentPhoto<0)return;
+ URL.revokeObjectURL(photos[currentPhoto].url);
+ photos.splice(currentPhoto,1);
+ document.getElementById('viewer').style.display='none';
+ renderPhotos();
+};
+
 document.getElementById('finish').onclick=()=>{
- if(stream)stream.getTracks().forEach(track=>track.stop());
+ if(stream)stream.getTracks().forEach(t=>t.stop());
  stream=null;
+ track=null;
  video.srcObject=null;
+ video.style.transform='none';
  message.style.display='flex';
  message.innerHTML='<div><strong>SOPRALLUOGO TERMINATO</strong><p>'+photos.length+' fotografie acquisite</p><button class="finish" id="restart">NUOVO SOPRALLUOGO</button></div>';
  document.getElementById('restart').onclick=startCamera;
