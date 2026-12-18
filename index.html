@@ -102,6 +102,19 @@ button:disabled{opacity:.4;cursor:default}
   height:100%;width:0;background:#b6d2b9;
   transition:width .2s;
 }
+.gallery-toggle-row{
+  flex:0 0 auto;
+  display:flex;
+  justify-content:center;
+}
+.gallery-toggle{
+  background:#293a2e;
+  color:#dce9df;
+  border:1px solid #526456;
+  min-width:155px;
+  padding:7px 14px;
+  font-size:11px;
+}
 .gallery-heading{
   flex:0 0 auto;display:flex;
   justify-content:space-between;align-items:center;
@@ -125,6 +138,8 @@ button:disabled{opacity:.4;cursor:default}
   position:absolute;top:2px;right:2px;
   background:#000b;padding:2px 3px;border-radius:4px;font-size:8px;
 }
+.gallery-collapsed{display:none!important}
+
 #viewer{
   display:none;position:fixed;inset:0;background:#000;z-index:10;
   align-items:center;justify-content:center;flex-direction:column;
@@ -149,7 +164,7 @@ button:disabled{opacity:.4;cursor:default}
   <div>
     <div class="brand">CITTÀ DI VENEZIA</div>
     <div class="sub">VERDE | CANTIERI</div>
-    <div class="version">VERSIONE 2.0</div>
+    <div class="version">VERSIONE 2.1</div>
   </div>
   <div id="date"></div>
 </header>
@@ -193,12 +208,19 @@ button:disabled{opacity:.4;cursor:default}
     <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
   </div>
 
-  <div class="gallery-heading">
-    <span>FOTOGRAFIE (<span id="photoCount">0</span>)</span>
-    <button class="danger" style="padding:5px 9px;font-size:10px"
-            onclick="clearPhotos()">Svuota</button>
+  <div class="gallery-toggle-row">
+    <button class="gallery-toggle" id="galleryToggle"
+            onclick="toggleGallery()">MOSTRA FOTO (0)</button>
   </div>
-  <div class="gallery" id="gallery"></div>
+
+  <div id="gallerySection">
+    <div class="gallery-heading">
+      <span>FOTOGRAFIE (<span id="photoCount">0</span>)</span>
+      <button class="danger" style="padding:5px 9px;font-size:10px"
+              onclick="clearPhotos()">Svuota</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
 </main>
 
 <div id="viewer">
@@ -225,6 +247,7 @@ let sessionActive=true;
 let currentSession=null;
 let currentPhoto=-1;
 let uploadQueue=Promise.resolve();
+let galleryVisible=false;
 
 let uploadPending=0;
 let uploadTotal=0;
@@ -252,6 +275,23 @@ function createSession(){
 }
 
 currentSession=createSession();
+
+function toggleGallery(){
+  galleryVisible=!galleryVisible;
+  updateGalleryVisibility();
+}
+
+function updateGalleryVisibility(){
+  const section=document.getElementById("gallerySection");
+  const button=document.getElementById("galleryToggle");
+  const count=currentSession.photos.length;
+
+  section.classList.toggle("gallery-collapsed",!galleryVisible);
+
+  button.textContent=galleryVisible
+    ?"NASCONDI FOTO"
+    :"MOSTRA FOTO ("+count+")";
+}
 
 async function startCamera(){
   try{
@@ -373,8 +413,6 @@ function finishSession(){
 
   sessionActive=false;
 
-  // Copia indipendente della sessione: il nuovo sopralluogo
-  // non potrà modificare nome, data o fotografie precedenti.
   const completedSession=currentSession;
   const photosToUpload=completedSession.photos.slice();
 
@@ -459,6 +497,7 @@ async function startNewSession(){
 
   renderGallery();
   updateStatus();
+  updateGalleryVisibility();
 
   await startCamera();
 }
@@ -492,6 +531,7 @@ function updateStatus(){
   }
 
   document.getElementById("uploadStatus").textContent=message;
+  updateGalleryVisibility();
 }
 
 function renderGallery(){
@@ -525,6 +565,7 @@ function renderGallery(){
   document.getElementById("photoCount").textContent=
     currentSession.photos.length;
   gallery.scrollLeft=gallery.scrollWidth;
+  updateGalleryVisibility();
 }
 
 function openGallery(){
@@ -574,6 +615,7 @@ function clearPhotos(){
 }
 
 startCamera();
+updateGalleryVisibility();
 </script>
 </body>
 </html>
