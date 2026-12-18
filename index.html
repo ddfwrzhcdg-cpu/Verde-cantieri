@@ -3,116 +3,196 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#101713">
 <title>VERDE | CANTIERI</title>
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;background:#101713;color:#fff;
+html,body{
+  margin:0;width:100%;height:100%;
+  overflow:hidden;overscroll-behavior:none;
+  background:#101713;color:#fff;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  touch-action:pan-x pan-y;
+}
+body{
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
 }
 header{
-  padding:15px 18px 10px;
+  flex:0 0 48px;
+  padding:7px 15px;
   display:flex;justify-content:space-between;align-items:center;
   background:#17231c;border-bottom:1px solid #34463a;
 }
-.brand{font-size:15px;font-weight:800;letter-spacing:1px}
-.sub{font-size:10px;color:#a8b8aa;margin-top:3px;letter-spacing:1px}
-#date{font-size:12px;color:#c5d2c7}
-main{padding:14px;max-width:700px;margin:auto}
-input{
-  width:100%;padding:13px;border-radius:10px;
-  border:1px solid #526456;background:#1b2920;
-  color:white;font-size:16px;outline:none;
+.brand{font-size:14px;font-weight:800;letter-spacing:1px}
+.sub{font-size:9px;color:#a8b8aa;margin-top:2px;letter-spacing:1px}
+#date{font-size:11px;color:#c5d2c7}
+
+main{
+  width:100%;max-width:700px;
+  margin:0 auto;
+  padding:8px 12px;
+  flex:1;min-height:0;
+  display:flex;flex-direction:column;
+  gap:6px;
+}
+.field-label{
+  flex:0 0 auto;
+  font-size:10px;color:#bdcbbf;
+}
+input[type=text]{
+  flex:0 0 38px;
+  width:100%;min-height:38px;
+  padding:8px 11px;border-radius:8px;
+  border:1px solid #526456;
+  background:#1b2920;color:white;
+  font-size:15px;outline:none;
 }
 input::placeholder{color:#9eada1}
-.field-label{font-size:12px;color:#bdcbbf;margin:0 0 7px}
+
 .camera-wrap{
-  position:relative;width:100%;aspect-ratio:3/4;
-  max-height:58vh;background:#000;border-radius:15px;
-  overflow:hidden;margin-top:13px;
+  position:relative;
+  flex:1;min-height:0;
+  width:100%;
+  background:#000;
+  border-radius:11px;
+  overflow:hidden;
+  isolation:isolate;
 }
 video{
-  width:100%;height:100%;object-fit:cover;
-  transform-origin:center;display:block;
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  transform-origin:center;
 }
 .camera-message{
-  position:absolute;inset:0;display:flex;
-  align-items:center;justify-content:center;
-  color:#cbd5cd;font-size:14px;text-align:center;padding:25px;
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  color:#cbd5cd;font-size:13px;
+  text-align:center;padding:20px;
+  background:#101713;
 }
+
+.zoom-area{flex:0 0 auto}
 .zoom-presets{
-  display:flex;justify-content:center;gap:12px;margin:14px 0 8px;
+  display:flex;justify-content:center;gap:10px;
 }
 button{
-  border:0;border-radius:10px;padding:12px 15px;
-  font-size:14px;font-weight:650;cursor:pointer;
+  border:0;border-radius:9px;
+  padding:9px 13px;
+  font-size:13px;font-weight:650;
+  cursor:pointer;touch-action:manipulation;
 }
 .zoom-presets button{
-  background:#27372c;color:white;border:1px solid #526456;
-  min-width:54px;
+  background:#27372c;color:white;
+  border:1px solid #526456;
+  min-width:51px;padding:7px 10px;
 }
-.zoom-presets button.active{background:#b6d2b9;color:#142017}
-input[type=range]{padding:0;accent-color:#b6d2b9}
-.zoom-label{text-align:center;color:#bdcbbf;font-size:12px;margin-top:6px}
+.zoom-presets button.active{
+  background:#b6d2b9;color:#142017;
+}
+input[type=range]{
+  display:block;width:100%;
+  height:15px;margin:2px 0 0;
+  padding:0;accent-color:#b6d2b9;
+}
+.zoom-label{
+  text-align:center;color:#bdcbbf;
+  font-size:10px;margin-top:0;
+}
+
 .controls{
-  display:flex;align-items:center;justify-content:center;
-  gap:25px;margin:20px 0;
+  flex:0 0 61px;
+  display:flex;align-items:center;
+  justify-content:center;gap:25px;
 }
 .shutter{
-  width:76px;height:76px;border-radius:50%;
-  background:#fff;border:6px solid #718477;
-  box-shadow:0 0 0 3px #fff;
+  width:59px;height:59px;
+  border-radius:50%;
+  background:#fff;
+  border:5px solid #718477;
+  box-shadow:0 0 0 2px #fff;
+  padding:0;
 }
-.secondary{
-  background:#293a2e;color:white;min-width:76px;
-}
+.secondary{background:#293a2e;color:white;min-width:72px}
 .primary{background:#b6d2b9;color:#142017}
 .danger{background:#713d38;color:white}
+
 .status{
-  background:#1b2920;border:1px solid #34463a;
-  border-radius:10px;padding:12px;margin-top:12px;
-  font-size:13px;color:#d4dfd6;
+  flex:0 0 auto;
+  background:#1b2920;
+  border:1px solid #34463a;
+  border-radius:8px;
+  padding:6px 9px;
+  font-size:10px;color:#d4dfd6;
 }
 .progress{
-  height:6px;background:#34463a;border-radius:8px;
-  overflow:hidden;margin-top:9px;
+  height:3px;background:#34463a;
+  border-radius:8px;overflow:hidden;margin-top:5px;
 }
 .progress-bar{
-  height:100%;width:0;background:#b6d2b9;
+  height:100%;width:0;
+  background:#b6d2b9;
   transition:width .2s;
 }
-.section-title{
-  font-size:14px;font-weight:750;margin:22px 0 10px;
+
+.gallery-heading{
+  flex:0 0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;font-weight:750;
 }
 .gallery{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  flex:0 0 55px;
+  display:flex;gap:6px;
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;
 }
+.gallery::-webkit-scrollbar{display:none}
 .thumb{
-  position:relative;aspect-ratio:1;background:#26352b;
-  border-radius:9px;overflow:hidden;
+  position:relative;
+  flex:0 0 55px;height:55px;
+  background:#26352b;border-radius:6px;overflow:hidden;
 }
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb .num{
-  position:absolute;bottom:5px;left:6px;
-  background:#000b;padding:3px 6px;border-radius:5px;font-size:11px;
+  position:absolute;bottom:2px;left:4px;
+  background:#000b;padding:2px 4px;
+  border-radius:4px;font-size:9px;
 }
 .thumb .state{
-  position:absolute;top:5px;right:5px;
-  background:#000b;padding:3px 5px;border-radius:5px;font-size:10px;
+  position:absolute;top:2px;right:2px;
+  background:#000b;padding:2px 3px;
+  border-radius:4px;font-size:8px;
 }
-.actions{display:flex;gap:9px;margin-top:16px}
-.actions button{flex:1}
+
 #viewer{
-  display:none;position:fixed;inset:0;background:#000;
-  z-index:10;align-items:center;justify-content:center;flex-direction:column;
+  display:none;position:fixed;inset:0;
+  background:#000;z-index:10;
+  align-items:center;justify-content:center;
+  flex-direction:column;
 }
-#viewer img{max-width:100%;max-height:80vh;object-fit:contain}
+#viewer img{
+  max-width:100%;max-height:80%;
+  object-fit:contain;
+}
 .viewer-actions{display:flex;gap:12px;margin-top:20px}
 .hidden{display:none!important}
-small{color:#aab8ad}
+
+@media(max-height:700px){
+  header{flex-basis:42px}
+  main{padding:5px 9px;gap:4px}
+  .controls{flex-basis:53px}
+  .shutter{width:51px;height:51px}
+  .gallery{flex-basis:45px}
+  .thumb{flex-basis:45px;height:45px}
+  input[type=text]{flex-basis:34px;min-height:34px}
+}
 </style>
 </head>
 
@@ -126,7 +206,7 @@ small{color:#aab8ad}
 </header>
 
 <main>
-  <p class="field-label">NOME SOPRALLUOGO (FACOLTATIVO)</p>
+  <div class="field-label">NOME SOPRALLUOGO (FACOLTATIVO)</div>
   <input id="sopralluogo" type="text" maxlength="80"
          placeholder="Es. Forte Gazzera – potature">
 
@@ -137,19 +217,20 @@ small{color:#aab8ad}
     </div>
   </div>
 
-  <div class="zoom-presets">
-    <button onclick="setZoom(0.5)">0.5×</button>
-    <button class="active" onclick="setZoom(1)">1×</button>
-    <button onclick="setZoom(2)">2×</button>
-    <button onclick="setZoom(3)">3×</button>
+  <div class="zoom-area">
+    <div class="zoom-presets">
+      <button onclick="setZoom(0.5)">0.5×</button>
+      <button class="active" onclick="setZoom(1)">1×</button>
+      <button onclick="setZoom(2)">2×</button>
+      <button onclick="setZoom(3)">3×</button>
+    </div>
+    <input id="zoomRange" type="range" min="0.5" max="3"
+           step="0.1" value="1">
+    <div class="zoom-label">Zoom <span id="zoomValue">1.0×</span></div>
   </div>
 
-  <input id="zoomRange" type="range" min="0.5" max="3"
-         step="0.1" value="1">
-  <div class="zoom-label">Zoom <span id="zoomValue">1.0×</span></div>
-
   <div class="controls">
-    <button class="secondary" onclick="openGallery()">Galleria</button>
+    <button class="secondary" onclick="openGallery()">Foto</button>
     <button class="shutter" aria-label="Scatta fotografia"
             onclick="takePhoto()"></button>
     <button class="secondary" onclick="finishSession()">Fine</button>
@@ -160,18 +241,12 @@ small{color:#aab8ad}
     <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
   </div>
 
-  <div class="section-title">FOTOGRAFIE <span id="photoCount">0</span></div>
-  <div class="gallery" id="gallery"></div>
-
-  <div class="actions">
-    <button class="primary" onclick="openGallery()">Visualizza foto</button>
-    <button class="danger" onclick="clearPhotos()">Svuota</button>
+  <div class="gallery-heading">
+    <span>FOTOGRAFIE (<span id="photoCount">0</span>)</span>
+    <button class="danger" style="padding:5px 9px;font-size:10px"
+            onclick="clearPhotos()">Svuota</button>
   </div>
-
-  <p style="font-size:11px;color:#9eada1;margin-top:18px;line-height:1.5">
-    Le fotografie vengono inviate automaticamente a Google Drive.
-    Non vengono salvate nel rullino del telefono.
-  </p>
+  <div class="gallery" id="gallery"></div>
 </main>
 
 <div id="viewer">
@@ -200,7 +275,6 @@ let zoom = 1;
 let uploadQueue = Promise.resolve();
 let completed = 0;
 let attempted = 0;
-let finished = false;
 
 document.getElementById("date").textContent =
   new Date().toLocaleDateString("it-IT");
@@ -230,7 +304,6 @@ async function startCamera(){
     await video.play();
 
     cameraMessage.classList.add("hidden");
-    finished = false;
     updateZoom(zoom);
   }catch(error){
     cameraMessage.classList.remove("hidden");
@@ -242,15 +315,15 @@ async function startCamera(){
 function stopCamera(){
   if(stream){
     stream.getTracks().forEach(t=>t.stop());
-    stream = null;
-    track = null;
+    stream=null;
+    track=null;
   }
 }
 
 function updateZoom(value){
-  zoom = Math.max(0.5,Math.min(3,Number(value)));
-  zoomRange.value = zoom;
-  document.getElementById("zoomValue").textContent = zoom.toFixed(1)+"×";
+  zoom=Math.max(0.5,Math.min(3,Number(value)));
+  zoomRange.value=zoom;
+  document.getElementById("zoomValue").textContent=zoom.toFixed(1)+"×";
 
   document.querySelectorAll(".zoom-presets button").forEach(button=>{
     button.classList.toggle(
@@ -260,20 +333,20 @@ function updateZoom(value){
   });
 
   if(track){
-    const capabilities = track.getCapabilities ?
+    const capabilities=track.getCapabilities ?
       track.getCapabilities() : {};
 
     if(capabilities.zoom){
-      const hardwareZoom = Math.max(
+      const hardwareZoom=Math.max(
         capabilities.zoom.min,
         Math.min(capabilities.zoom.max,zoom)
       );
       track.applyConstraints({
         advanced:[{zoom:hardwareZoom}]
       }).catch(()=>{});
-      video.style.transform = "scale(1)";
+      video.style.transform="scale(1)";
     }else{
-      video.style.transform = "scale("+Math.max(1,zoom)+")";
+      video.style.transform="scale("+Math.max(1,zoom)+")";
     }
   }
 }
@@ -286,30 +359,20 @@ zoomRange.addEventListener("input",e=>{
   updateZoom(e.target.value);
 });
 
-let pinchStart = 0;
-let pinchZoom = 1;
+/* Disattiva i gesti di ingrandimento della pagina e della fotocamera */
+document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});
+document.addEventListener("gestureend",e=>e.preventDefault(),{passive:false});
 
-video.addEventListener("touchstart",e=>{
-  if(e.touches.length===2){
-    pinchStart = Math.hypot(
-      e.touches[0].clientX-e.touches[1].clientX,
-      e.touches[0].clientY-e.touches[1].clientY
-    );
-    pinchZoom = zoom;
-  }
-},{passive:true});
+let lastTouchEnd=0;
+document.addEventListener("touchend",e=>{
+  const now=Date.now();
+  if(now-lastTouchEnd<=300)e.preventDefault();
+  lastTouchEnd=now;
+},{passive:false});
 
 video.addEventListener("touchmove",e=>{
-  if(e.touches.length===2){
-    e.preventDefault();
-    const distance = Math.hypot(
-      e.touches[0].clientX-e.touches[1].clientX,
-      e.touches[0].clientY-e.touches[1].clientY
-    );
-    if(pinchStart){
-      updateZoom(pinchZoom*distance/pinchStart);
-    }
-  }
+  if(e.touches.length>1)e.preventDefault();
 },{passive:false});
 
 function takePhoto(){
@@ -318,22 +381,22 @@ function takePhoto(){
     return;
   }
 
-  const canvas = document.createElement("canvas");
-  const maxWidth = 1920;
-  const ratio = Math.min(1,maxWidth/video.videoWidth);
+  const canvas=document.createElement("canvas");
+  const maxWidth=1920;
+  const ratio=Math.min(1,maxWidth/video.videoWidth);
 
-  canvas.width = Math.round(video.videoWidth*ratio);
-  canvas.height = Math.round(video.videoHeight*ratio);
+  canvas.width=Math.round(video.videoWidth*ratio);
+  canvas.height=Math.round(video.videoHeight*ratio);
 
-  const ctx = canvas.getContext("2d");
+  const ctx=canvas.getContext("2d");
   ctx.drawImage(video,0,0,canvas.width,canvas.height);
 
-  const dataUrl = canvas.toDataURL("image/jpeg",0.82);
-  const number = photos.length+1;
-  const filename = "FOTO_"+today()+"_"+
+  const dataUrl=canvas.toDataURL("image/jpeg",0.82);
+  const number=photos.length+1;
+  const filename="FOTO_"+today()+"_"+
     String(number).padStart(3,"0")+".jpg";
 
-  const photo = {
+  const photo={
     dataUrl,
     filename,
     status:"in attesa"
@@ -343,17 +406,17 @@ function takePhoto(){
   renderGallery();
   updateStatus();
 
-  uploadQueue = uploadQueue.then(()=>uploadPhoto(photo));
+  uploadQueue=uploadQueue.then(()=>uploadPhoto(photo));
 }
 
 async function uploadPhoto(photo){
-  photo.status = "invio";
+  photo.status="invio";
   renderGallery();
   updateStatus();
 
-  const base64 = photo.dataUrl.split(",")[1];
+  const base64=photo.dataUrl.split(",")[1];
 
-  const payload = {
+  const payload={
     chiave:UPLOAD_TOKEN,
     data:today(),
     sopralluogo:document.getElementById("sopralluogo").value.trim(),
@@ -364,7 +427,7 @@ async function uploadPhoto(photo){
   };
 
   try{
-    const body = new URLSearchParams();
+    const body=new URLSearchParams();
     body.append("payload",JSON.stringify(payload));
 
     await fetch(UPLOAD_URL,{
@@ -373,10 +436,10 @@ async function uploadPhoto(photo){
       body:body
     });
 
-    photo.status = "inviata";
+    photo.status="inviata";
     completed++;
   }catch(error){
-    photo.status = "errore";
+    photo.status="errore";
   }
 
   attempted++;
@@ -385,61 +448,62 @@ async function uploadPhoto(photo){
 }
 
 function updateStatus(){
-  const total = photos.length;
-  const percentage = total ? Math.round(attempted/total*100) : 0;
+  const total=photos.length;
+  const percentage=total?Math.round(attempted/total*100):0;
 
-  document.getElementById("photoCount").textContent = total;
-  document.getElementById("progressBar").style.width = percentage+"%";
+  document.getElementById("photoCount").textContent=total;
+  document.getElementById("progressBar").style.width=percentage+"%";
 
-  const errors = photos.filter(p=>p.status==="errore").length;
-  const pending = photos.filter(p=>
+  const errors=photos.filter(p=>p.status==="errore").length;
+  const pending=photos.some(p=>
     p.status==="in attesa" || p.status==="invio"
-  ).length;
+  );
 
-  let message = total+" fotografie acquisite. ";
+  let message=total+" fotografie acquisite. ";
 
   if(pending){
-    message += "Invio in corso…";
+    message+="Invio in corso…";
   }else if(errors){
-    message += errors+" invii non riusciti: controlla la connessione.";
+    message+=errors+" invii non riusciti: controlla la connessione.";
   }else if(total){
-    message += "Richieste di invio completate. Verifica i file su Drive.";
+    message+="Richieste di invio completate. Verifica i file su Drive.";
   }else{
-    message = "Fotocamera pronta. Nessuna foto acquisita.";
+    message="Fotocamera pronta. Nessuna foto acquisita.";
   }
 
-  document.getElementById("uploadStatus").textContent = message;
+  document.getElementById("uploadStatus").textContent=message;
 }
 
 function renderGallery(){
-  const gallery = document.getElementById("gallery");
-  gallery.innerHTML = "";
+  const gallery=document.getElementById("gallery");
+  gallery.innerHTML="";
 
   photos.forEach((photo,index)=>{
-    const item = document.createElement("div");
-    item.className = "thumb";
+    const item=document.createElement("div");
+    item.className="thumb";
 
-    const img = document.createElement("img");
-    img.src = photo.dataUrl;
-    img.alt = "Fotografia "+(index+1);
-    img.onclick = ()=>showViewer(index);
+    const img=document.createElement("img");
+    img.src=photo.dataUrl;
+    img.alt="Fotografia "+(index+1);
+    img.onclick=()=>showViewer(index);
 
-    const num = document.createElement("div");
-    num.className = "num";
-    num.textContent = index+1;
+    const num=document.createElement("div");
+    num.className="num";
+    num.textContent=index+1;
 
-    const state = document.createElement("div");
-    state.className = "state";
-    state.textContent =
-      photo.status==="inviata" ? "Invio" :
-      photo.status==="errore" ? "Errore" :
-      photo.status==="invio" ? "…" : "Attesa";
+    const state=document.createElement("div");
+    state.className="state";
+    state.textContent=
+      photo.status==="inviata"?"Invio":
+      photo.status==="errore"?"Errore":
+      photo.status==="invio"?"…":"Attesa";
 
     item.append(img,num,state);
     gallery.appendChild(item);
   });
 
-  document.getElementById("photoCount").textContent = photos.length;
+  document.getElementById("photoCount").textContent=photos.length;
+  gallery.scrollLeft=gallery.scrollWidth;
 }
 
 function openGallery(){
@@ -451,13 +515,13 @@ function openGallery(){
 }
 
 function showViewer(index){
-  currentPhoto = index;
-  document.getElementById("viewerImage").src = photos[index].dataUrl;
-  document.getElementById("viewer").style.display = "flex";
+  currentPhoto=index;
+  document.getElementById("viewerImage").src=photos[index].dataUrl;
+  document.getElementById("viewer").style.display="flex";
 }
 
 function closeViewer(){
-  document.getElementById("viewer").style.display = "none";
+  document.getElementById("viewer").style.display="none";
 }
 
 function deleteCurrent(){
@@ -474,27 +538,26 @@ function clearPhotos(){
   if(!photos.length)return;
   if(!confirm("Svuotare la galleria? Le foto già inviate a Drive non verranno eliminate."))return;
 
-  photos = [];
+  photos=[];
   renderGallery();
   updateStatus();
 }
 
 async function finishSession(){
-  const pending = photos.some(p=>
+  const pending=photos.some(p=>
     p.status==="in attesa" || p.status==="invio"
   );
 
   if(pending){
-    document.getElementById("uploadStatus").textContent =
+    document.getElementById("uploadStatus").textContent=
       "Attendere il completamento degli invii…";
     await uploadQueue;
   }
 
   stopCamera();
-  finished = true;
   cameraMessage.classList.remove("hidden");
-  cameraMessage.textContent =
-    "Sopralluogo terminato. Puoi riavviare la fotocamera ricaricando la pagina.";
+  cameraMessage.textContent=
+    "Sopralluogo terminato. Ricarica la pagina per riavviare la fotocamera.";
 }
 
 startCamera();
