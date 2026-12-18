@@ -3,299 +3,501 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#081b12">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101713">
 <title>VERDE | CANTIERI</title>
+
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none}
-body{font-family:Arial,sans-serif;background:#081b12;color:white}
-button{font-family:inherit;cursor:pointer;touch-action:manipulation}
-#app{height:100dvh;height:100svh;display:flex;flex-direction:column}
-header{height:65px;flex-shrink:0;background:#092219;display:flex;align-items:center;padding:0 17px;justify-content:space-between}
-.brand small{font-size:10px;letter-spacing:2px;color:#b9cbbf}
-.brand strong{display:block;font-size:19px;margin-top:3px}
-#date{font-size:12px;color:#c5d5c9}
-main{position:relative;flex:1;min-height:0;background:#101b15;overflow:hidden;touch-action:none}
-video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;touch-action:none}
-#message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:#14251c;z-index:3}
-#message button{margin-top:18px}
-.pill{background:#071b13cc;padding:9px 13px;border-radius:25px;font-size:13px}
-.topinfo{position:absolute;top:14px;left:13px;right:13px;display:flex;justify-content:space-between;z-index:2;pointer-events:none}
-.zoom-area{position:absolute;bottom:18px;left:0;right:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
-.zoom-buttons{display:flex;gap:10px;align-items:center;background:#071b13cc;padding:7px 12px;border-radius:30px;pointer-events:auto}
-.zoom-buttons button{width:43px;height:38px;border:0;border-radius:50%;background:transparent;color:white;font-size:14px}
-.zoom-buttons button.active{background:#d9e8cf;color:#13271c;font-weight:bold}
-#zoomRange{width:65%;accent-color:#d9e8cf;pointer-events:auto;touch-action:pan-x}
-.bottom{background:#092219;padding:10px 15px calc(12px + env(safe-area-inset-bottom));flex-shrink:0;touch-action:pan-y}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;min-height:76px}
-.galleryButton{border:0;background:transparent;color:white;text-align:left;font-size:14px;padding:0}
-.galleryButton img{width:52px;height:48px;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px}
-.shutter{width:72px;height:72px;border-radius:50%;border:5px solid white;background:white;box-shadow:inset 0 0 0 3px #183629;justify-self:center}
-.finish{border:0;border-radius:35px;background:#08734d;color:white;font-size:13px;font-weight:bold;padding:14px 7px;min-height:55px}
-#strip{display:flex;gap:8px;overflow-x:auto;margin-top:8px;touch-action:pan-x}
-.thumb{position:relative;flex:0 0 66px;height:66px}
-.thumb img{width:100%;height:100%;object-fit:cover;border-radius:7px}
-.thumb button{position:absolute;right:2px;top:2px;border:0;border-radius:50%;width:21px;height:21px;background:white;color:#111;font-weight:bold}
-#status{font-size:11px;color:#b9cbbf;margin:8px 0 0;text-align:center}
-#galleryView,#viewer{display:none;position:fixed;inset:0;background:#081b12;z-index:5;flex-direction:column;padding:20px;padding-top:calc(20px + env(safe-area-inset-top))}
-.viewHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.viewHeader button,.viewerClose{border:0;border-radius:25px;padding:11px 16px;background:#294637;color:white}
-#albumGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;overflow:auto;touch-action:pan-y}
-#albumGrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
-#viewer{background:#000;align-items:center;justify-content:center}
-#viewer img{max-width:100%;max-height:80%;object-fit:contain}
-.viewerClose{position:absolute;top:calc(20px + env(safe-area-inset-top));right:20px}
-.viewerDelete{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));border:0;border-radius:25px;padding:14px 24px;background:#9c3333;color:white}
+body{
+  margin:0;background:#101713;color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header{
+  padding:15px 18px 10px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:#17231c;border-bottom:1px solid #34463a;
+}
+.brand{font-size:15px;font-weight:800;letter-spacing:1px}
+.sub{font-size:10px;color:#a8b8aa;margin-top:3px;letter-spacing:1px}
+#date{font-size:12px;color:#c5d2c7}
+main{padding:14px;max-width:700px;margin:auto}
+input{
+  width:100%;padding:13px;border-radius:10px;
+  border:1px solid #526456;background:#1b2920;
+  color:white;font-size:16px;outline:none;
+}
+input::placeholder{color:#9eada1}
+.field-label{font-size:12px;color:#bdcbbf;margin:0 0 7px}
+.camera-wrap{
+  position:relative;width:100%;aspect-ratio:3/4;
+  max-height:58vh;background:#000;border-radius:15px;
+  overflow:hidden;margin-top:13px;
+}
+video{
+  width:100%;height:100%;object-fit:cover;
+  transform-origin:center;display:block;
+}
+.camera-message{
+  position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;
+  color:#cbd5cd;font-size:14px;text-align:center;padding:25px;
+}
+.zoom-presets{
+  display:flex;justify-content:center;gap:12px;margin:14px 0 8px;
+}
+button{
+  border:0;border-radius:10px;padding:12px 15px;
+  font-size:14px;font-weight:650;cursor:pointer;
+}
+.zoom-presets button{
+  background:#27372c;color:white;border:1px solid #526456;
+  min-width:54px;
+}
+.zoom-presets button.active{background:#b6d2b9;color:#142017}
+input[type=range]{padding:0;accent-color:#b6d2b9}
+.zoom-label{text-align:center;color:#bdcbbf;font-size:12px;margin-top:6px}
+.controls{
+  display:flex;align-items:center;justify-content:center;
+  gap:25px;margin:20px 0;
+}
+.shutter{
+  width:76px;height:76px;border-radius:50%;
+  background:#fff;border:6px solid #718477;
+  box-shadow:0 0 0 3px #fff;
+}
+.secondary{
+  background:#293a2e;color:white;min-width:76px;
+}
+.primary{background:#b6d2b9;color:#142017}
+.danger{background:#713d38;color:white}
+.status{
+  background:#1b2920;border:1px solid #34463a;
+  border-radius:10px;padding:12px;margin-top:12px;
+  font-size:13px;color:#d4dfd6;
+}
+.progress{
+  height:6px;background:#34463a;border-radius:8px;
+  overflow:hidden;margin-top:9px;
+}
+.progress-bar{
+  height:100%;width:0;background:#b6d2b9;
+  transition:width .2s;
+}
+.section-title{
+  font-size:14px;font-weight:750;margin:22px 0 10px;
+}
+.gallery{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.thumb{
+  position:relative;aspect-ratio:1;background:#26352b;
+  border-radius:9px;overflow:hidden;
+}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .num{
+  position:absolute;bottom:5px;left:6px;
+  background:#000b;padding:3px 6px;border-radius:5px;font-size:11px;
+}
+.thumb .state{
+  position:absolute;top:5px;right:5px;
+  background:#000b;padding:3px 5px;border-radius:5px;font-size:10px;
+}
+.actions{display:flex;gap:9px;margin-top:16px}
+.actions button{flex:1}
+#viewer{
+  display:none;position:fixed;inset:0;background:#000;
+  z-index:10;align-items:center;justify-content:center;flex-direction:column;
+}
+#viewer img{max-width:100%;max-height:80vh;object-fit:contain}
+.viewer-actions{display:flex;gap:12px;margin-top:20px}
+.hidden{display:none!important}
+small{color:#aab8ad}
 </style>
 </head>
+
 <body>
-<div id="app">
 <header>
-<div class="brand">
-<small>CITTÀ DI VENEZIA</small>
-<strong>VERDE | CANTIERI</strong>
-</div>
-<div id="date"></div>
+  <div>
+    <div class="brand">CITTÀ DI VENEZIA</div>
+    <div class="sub">VERDE | CANTIERI</div>
+  </div>
+  <div id="date"></div>
 </header>
 
-<main id="cameraArea">
-<video id="camera" autoplay playsinline muted></video>
+<main>
+  <p class="field-label">NOME SOPRALLUOGO (FACOLTATIVO)</p>
+  <input id="sopralluogo" type="text" maxlength="80"
+         placeholder="Es. Forte Gazzera – potature">
 
-<div id="message">
-<div>
-<strong>NUOVO SOPRALLUOGO</strong>
-<p>Attiva la fotocamera per iniziare</p>
-<button class="finish" id="start">ATTIVA FOTOCAMERA</button>
-</div>
-</div>
+  <div class="camera-wrap">
+    <video id="camera" autoplay playsinline muted></video>
+    <div class="camera-message" id="cameraMessage">
+      Avvio della fotocamera…
+    </div>
+  </div>
 
-<div class="topinfo">
-<div class="pill">● FOTOCAMERA</div>
-<div class="pill"><span id="count">0</span> FOTO</div>
-</div>
+  <div class="zoom-presets">
+    <button onclick="setZoom(0.5)">0.5×</button>
+    <button class="active" onclick="setZoom(1)">1×</button>
+    <button onclick="setZoom(2)">2×</button>
+    <button onclick="setZoom(3)">3×</button>
+  </div>
 
-<div class="zoom-area">
-<div class="zoom-buttons">
-<button data-zoom="0.5">0,5×</button>
-<button data-zoom="1" class="active">1×</button>
-<button data-zoom="2">2×</button>
-<button data-zoom="3">3×</button>
-</div>
-<input id="zoomRange" type="range" min="0.5" max="3" step="0.1" value="1">
-</div>
+  <input id="zoomRange" type="range" min="0.5" max="3"
+         step="0.1" value="1">
+  <div class="zoom-label">Zoom <span id="zoomValue">1.0×</span></div>
+
+  <div class="controls">
+    <button class="secondary" onclick="openGallery()">Galleria</button>
+    <button class="shutter" aria-label="Scatta fotografia"
+            onclick="takePhoto()"></button>
+    <button class="secondary" onclick="finishSession()">Fine</button>
+  </div>
+
+  <div class="status">
+    <div id="uploadStatus">Fotocamera pronta. Nessuna foto acquisita.</div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+
+  <div class="section-title">FOTOGRAFIE <span id="photoCount">0</span></div>
+  <div class="gallery" id="gallery"></div>
+
+  <div class="actions">
+    <button class="primary" onclick="openGallery()">Visualizza foto</button>
+    <button class="danger" onclick="clearPhotos()">Svuota</button>
+  </div>
+
+  <p style="font-size:11px;color:#9eada1;margin-top:18px;line-height:1.5">
+    Le fotografie vengono inviate automaticamente a Google Drive.
+    Non vengono salvate nel rullino del telefono.
+  </p>
 </main>
 
-<section class="bottom">
-<div class="controls">
-<button class="galleryButton" id="openGallery">▣ Galleria</button>
-<button class="shutter" id="shot" aria-label="Scatta fotografia"></button>
-<button class="finish" id="finish">TERMINA<br>SOPRALLUOGO</button>
-</div>
-<div id="strip"></div>
-<div id="status">Attiva la fotocamera per iniziare.</div>
-</section>
-</div>
-
-<div id="galleryView">
-<div class="viewHeader">
-<strong>FOTO SOPRALLUOGO</strong>
-<button id="closeGallery">CHIUDI ✕</button>
-</div>
-<div id="albumGrid"></div>
-</div>
-
 <div id="viewer">
-<button class="viewerClose" id="closeViewer">CHIUDI ✕</button>
-<img id="largeImage" alt="Foto sopralluogo">
-<button class="viewerDelete" id="deletePhoto">ELIMINA FOTO</button>
+  <img id="viewerImage">
+  <div class="viewer-actions">
+    <button class="secondary" onclick="closeViewer()">Chiudi</button>
+    <button class="danger" onclick="deleteCurrent()">Elimina</button>
+  </div>
 </div>
 
 <script>
-const video=document.getElementById('camera');
-const message=document.getElementById('message');
-const status=document.getElementById('status');
-const count=document.getElementById('count');
-const strip=document.getElementById('strip');
-const cameraArea=document.getElementById('cameraArea');
-const photos=[];
-let stream=null;
-let track=null;
-let currentPhoto=-1;
-let zoom=1;
-let zoomCapabilities=null;
-let initialPinchDistance=0;
-let initialZoom=1;
-let pinchActive=false;
+const UPLOAD_URL =
+  "https://script.google.com/macros/s/AKfycbxsNZB7lNJGqnhhF1LYpxFp5_9IgKUl2vW1OuuxNZlk276c7liMIAk90OWdm-ZEnloM/exec";
 
-document.getElementById('date').textContent=
-new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'});
+const UPLOAD_TOKEN = "VERDE-CANTIERI-2026-ACCESSO";
+
+const video = document.getElementById("camera");
+const cameraMessage = document.getElementById("cameraMessage");
+const zoomRange = document.getElementById("zoomRange");
+
+let stream = null;
+let track = null;
+let photos = [];
+let currentPhoto = -1;
+let zoom = 1;
+let uploadQueue = Promise.resolve();
+let completed = 0;
+let attempted = 0;
+let finished = false;
+
+document.getElementById("date").textContent =
+  new Date().toLocaleDateString("it-IT");
+
+function today(){
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
+}
 
 async function startCamera(){
- try{
-  stream=await navigator.mediaDevices.getUserMedia({
-   video:{facingMode:{ideal:'environment'}},
-   audio:false
-  });
-  video.srcObject=stream;
-  await video.play();
-  track=stream.getVideoTracks()[0];
-  const capabilities=track.getCapabilities?.();
-  zoomCapabilities=capabilities?.zoom||null;
-  message.style.display='none';
-  status.textContent='Fotocamera attiva';
-  setZoom(1);
- }catch(e){
-  status.textContent='Fotocamera non disponibile: '+e.message;
- }
-}
-document.getElementById('start').onclick=startCamera;
-
-async function setZoom(value){
- zoom=Math.max(0.5,Math.min(3,value));
- document.getElementById('zoomRange').value=zoom;
- document.querySelectorAll('[data-zoom]').forEach(button=>{
-  button.classList.toggle('active',Number(button.dataset.zoom)===zoom);
- });
- if(track&&zoomCapabilities&&zoom>=zoomCapabilities.min&&zoom<=zoomCapabilities.max){
   try{
-   await track.applyConstraints({advanced:[{zoom:zoom}]});
-   video.style.transform='none';
-   status.textContent='Zoom '+zoom.toFixed(1)+'×';
-   return;
-  }catch(e){}
- }
- digitalZoom(zoom);
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio:false,
+      video:{
+        facingMode:{ideal:"environment"},
+        width:{ideal:1920},
+        height:{ideal:1080}
+      }
+    });
+
+    video.srcObject = stream;
+    track = stream.getVideoTracks()[0];
+    await video.play();
+
+    cameraMessage.classList.add("hidden");
+    finished = false;
+    updateZoom(zoom);
+  }catch(error){
+    cameraMessage.classList.remove("hidden");
+    cameraMessage.textContent =
+      "Impossibile accedere alla fotocamera. Controlla i permessi di Safari.";
+  }
 }
 
-function digitalZoom(value){
- const visualZoom=Math.max(1,value);
- video.style.transform='scale('+visualZoom+')';
- video.style.transformOrigin='center center';
- status.textContent=value<1?'Grandangolo 0,5× simulato':'Zoom digitale '+value.toFixed(1)+'×';
+function stopCamera(){
+  if(stream){
+    stream.getTracks().forEach(t=>t.stop());
+    stream = null;
+    track = null;
+  }
 }
 
-document.querySelectorAll('[data-zoom]').forEach(button=>{
- button.onclick=()=>setZoom(Number(button.dataset.zoom));
+function updateZoom(value){
+  zoom = Math.max(0.5,Math.min(3,Number(value)));
+  zoomRange.value = zoom;
+  document.getElementById("zoomValue").textContent = zoom.toFixed(1)+"×";
+
+  document.querySelectorAll(".zoom-presets button").forEach(button=>{
+    button.classList.toggle(
+      "active",
+      Number(button.textContent.replace("×",""))===zoom
+    );
+  });
+
+  if(track){
+    const capabilities = track.getCapabilities ?
+      track.getCapabilities() : {};
+
+    if(capabilities.zoom){
+      const hardwareZoom = Math.max(
+        capabilities.zoom.min,
+        Math.min(capabilities.zoom.max,zoom)
+      );
+      track.applyConstraints({
+        advanced:[{zoom:hardwareZoom}]
+      }).catch(()=>{});
+      video.style.transform = "scale(1)";
+    }else{
+      video.style.transform = "scale("+Math.max(1,zoom)+")";
+    }
+  }
+}
+
+function setZoom(value){
+  updateZoom(value);
+}
+
+zoomRange.addEventListener("input",e=>{
+  updateZoom(e.target.value);
 });
-document.getElementById('zoomRange').addEventListener('input',e=>{
- setZoom(Number(e.target.value));
-});
 
-function distance(touches){
- return Math.hypot(
-  touches[0].clientX-touches[1].clientX,
-  touches[0].clientY-touches[1].clientY
- );
-}
+let pinchStart = 0;
+let pinchZoom = 1;
 
-cameraArea.addEventListener('touchstart',e=>{
- if(e.touches.length===2){
-  e.preventDefault();
-  pinchActive=true;
-  initialPinchDistance=distance(e.touches);
-  initialZoom=zoom;
- }
+video.addEventListener("touchstart",e=>{
+  if(e.touches.length===2){
+    pinchStart = Math.hypot(
+      e.touches[0].clientX-e.touches[1].clientX,
+      e.touches[0].clientY-e.touches[1].clientY
+    );
+    pinchZoom = zoom;
+  }
+},{passive:true});
+
+video.addEventListener("touchmove",e=>{
+  if(e.touches.length===2){
+    e.preventDefault();
+    const distance = Math.hypot(
+      e.touches[0].clientX-e.touches[1].clientX,
+      e.touches[0].clientY-e.touches[1].clientY
+    );
+    if(pinchStart){
+      updateZoom(pinchZoom*distance/pinchStart);
+    }
+  }
 },{passive:false});
 
-cameraArea.addEventListener('touchmove',e=>{
- if(e.touches.length===2&&pinchActive){
-  e.preventDefault();
-  const factor=distance(e.touches)/initialPinchDistance;
-  const next=Math.max(0.5,Math.min(3,initialZoom*factor));
-  setZoom(Math.round(next*10)/10);
- }
-},{passive:false});
+function takePhoto(){
+  if(!stream || !video.videoWidth){
+    alert("La fotocamera non è ancora pronta.");
+    return;
+  }
 
-cameraArea.addEventListener('touchend',e=>{
- if(e.touches.length<2)pinchActive=false;
-},{passive:false});
+  const canvas = document.createElement("canvas");
+  const maxWidth = 1920;
+  const ratio = Math.min(1,maxWidth/video.videoWidth);
 
-document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
-document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
-document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
+  canvas.width = Math.round(video.videoWidth*ratio);
+  canvas.height = Math.round(video.videoHeight*ratio);
 
-document.getElementById('shot').onclick=()=>{
- if(!stream){status.textContent='Attiva prima la fotocamera';return;}
- const canvas=document.createElement('canvas');
- canvas.width=video.videoWidth;
- canvas.height=video.videoHeight;
- const ctx=canvas.getContext('2d');
- const scale=Math.max(1,zoom);
- const w=canvas.width/scale;
- const h=canvas.height/scale;
- ctx.drawImage(video,(canvas.width-w)/2,(canvas.height-h)/2,w,h,0,0,canvas.width,canvas.height);
- canvas.toBlob(blob=>{
-  if(!blob)return;
-  const url=URL.createObjectURL(blob);
-  photos.push({blob,url});
-  renderPhotos();
-  status.textContent='Fotografia acquisita';
- },'image/jpeg',0.9);
-};
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(video,0,0,canvas.width,canvas.height);
 
-function renderPhotos(){
- count.textContent=photos.length;
- document.getElementById('openGallery').textContent='▣ '+photos.length+' foto';
- strip.innerHTML='';
- const album=document.getElementById('albumGrid');
- album.innerHTML='';
- photos.forEach((photo,index)=>{
-  const thumb=document.createElement('div');
-  thumb.className='thumb';
-  const img=document.createElement('img');
-  img.src=photo.url;
-  img.onclick=()=>showPhoto(index);
-  const del=document.createElement('button');
-  del.textContent='×';
-  del.onclick=()=>{
-   URL.revokeObjectURL(photo.url);
-   photos.splice(index,1);
-   renderPhotos();
+  const dataUrl = canvas.toDataURL("image/jpeg",0.82);
+  const number = photos.length+1;
+  const filename = "FOTO_"+today()+"_"+
+    String(number).padStart(3,"0")+".jpg";
+
+  const photo = {
+    dataUrl,
+    filename,
+    status:"in attesa"
   };
-  thumb.append(img,del);
-  strip.append(thumb);
-  const albumImg=document.createElement('img');
-  albumImg.src=photo.url;
-  albumImg.onclick=()=>showPhoto(index);
-  album.append(albumImg);
- });
+
+  photos.push(photo);
+  renderGallery();
+  updateStatus();
+
+  uploadQueue = uploadQueue.then(()=>uploadPhoto(photo));
 }
 
-function showPhoto(index){
- currentPhoto=index;
- document.getElementById('largeImage').src=photos[index].url;
- document.getElementById('viewer').style.display='flex';
-}
-document.getElementById('openGallery').onclick=()=>{
- document.getElementById('galleryView').style.display='flex';
- renderPhotos();
-};
-document.getElementById('closeGallery').onclick=()=>{
- document.getElementById('galleryView').style.display='none';
-};
-document.getElementById('closeViewer').onclick=()=>{
- document.getElementById('viewer').style.display='none';
-};
-document.getElementById('deletePhoto').onclick=()=>{
- if(currentPhoto<0)return;
- URL.revokeObjectURL(photos[currentPhoto].url);
- photos.splice(currentPhoto,1);
- document.getElementById('viewer').style.display='none';
- renderPhotos();
-};
+async function uploadPhoto(photo){
+  photo.status = "invio";
+  renderGallery();
+  updateStatus();
 
-document.getElementById('finish').onclick=()=>{
- if(stream)stream.getTracks().forEach(t=>t.stop());
- stream=null;
- track=null;
- video.srcObject=null;
- video.style.transform='none';
- message.style.display='flex';
- message.innerHTML='<div><strong>SOPRALLUOGO TERMINATO</strong><p>'+photos.length+' fotografie acquisite</p><button class="finish" id="restart">NUOVO SOPRALLUOGO</button></div>';
- document.getElementById('restart').onclick=startCamera;
- status.textContent='Le foto non sono ancora state caricate su Google Drive.';
-};
+  const base64 = photo.dataUrl.split(",")[1];
+
+  const payload = {
+    chiave:UPLOAD_TOKEN,
+    data:today(),
+    sopralluogo:document.getElementById("sopralluogo").value.trim(),
+    foto:{
+      nome:photo.filename,
+      base64:base64
+    }
+  };
+
+  try{
+    const body = new URLSearchParams();
+    body.append("payload",JSON.stringify(payload));
+
+    await fetch(UPLOAD_URL,{
+      method:"POST",
+      mode:"no-cors",
+      body:body
+    });
+
+    photo.status = "inviata";
+    completed++;
+  }catch(error){
+    photo.status = "errore";
+  }
+
+  attempted++;
+  renderGallery();
+  updateStatus();
+}
+
+function updateStatus(){
+  const total = photos.length;
+  const percentage = total ? Math.round(attempted/total*100) : 0;
+
+  document.getElementById("photoCount").textContent = total;
+  document.getElementById("progressBar").style.width = percentage+"%";
+
+  const errors = photos.filter(p=>p.status==="errore").length;
+  const pending = photos.filter(p=>
+    p.status==="in attesa" || p.status==="invio"
+  ).length;
+
+  let message = total+" fotografie acquisite. ";
+
+  if(pending){
+    message += "Invio in corso…";
+  }else if(errors){
+    message += errors+" invii non riusciti: controlla la connessione.";
+  }else if(total){
+    message += "Richieste di invio completate. Verifica i file su Drive.";
+  }else{
+    message = "Fotocamera pronta. Nessuna foto acquisita.";
+  }
+
+  document.getElementById("uploadStatus").textContent = message;
+}
+
+function renderGallery(){
+  const gallery = document.getElementById("gallery");
+  gallery.innerHTML = "";
+
+  photos.forEach((photo,index)=>{
+    const item = document.createElement("div");
+    item.className = "thumb";
+
+    const img = document.createElement("img");
+    img.src = photo.dataUrl;
+    img.alt = "Fotografia "+(index+1);
+    img.onclick = ()=>showViewer(index);
+
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = index+1;
+
+    const state = document.createElement("div");
+    state.className = "state";
+    state.textContent =
+      photo.status==="inviata" ? "Invio" :
+      photo.status==="errore" ? "Errore" :
+      photo.status==="invio" ? "…" : "Attesa";
+
+    item.append(img,num,state);
+    gallery.appendChild(item);
+  });
+
+  document.getElementById("photoCount").textContent = photos.length;
+}
+
+function openGallery(){
+  if(!photos.length){
+    alert("Non hai ancora scattato fotografie.");
+    return;
+  }
+  showViewer(0);
+}
+
+function showViewer(index){
+  currentPhoto = index;
+  document.getElementById("viewerImage").src = photos[index].dataUrl;
+  document.getElementById("viewer").style.display = "flex";
+}
+
+function closeViewer(){
+  document.getElementById("viewer").style.display = "none";
+}
+
+function deleteCurrent(){
+  if(currentPhoto<0)return;
+  if(!confirm("Eliminare questa fotografia dalla galleria?"))return;
+
+  photos.splice(currentPhoto,1);
+  closeViewer();
+  renderGallery();
+  updateStatus();
+}
+
+function clearPhotos(){
+  if(!photos.length)return;
+  if(!confirm("Svuotare la galleria? Le foto già inviate a Drive non verranno eliminate."))return;
+
+  photos = [];
+  renderGallery();
+  updateStatus();
+}
+
+async function finishSession(){
+  const pending = photos.some(p=>
+    p.status==="in attesa" || p.status==="invio"
+  );
+
+  if(pending){
+    document.getElementById("uploadStatus").textContent =
+      "Attendere il completamento degli invii…";
+    await uploadQueue;
+  }
+
+  stopCamera();
+  finished = true;
+  cameraMessage.classList.remove("hidden");
+  cameraMessage.textContent =
+    "Sopralluogo terminato. Puoi riavviare la fotocamera ricaricando la pagina.";
+}
+
+startCamera();
 </script>
 </body>
 </html>
