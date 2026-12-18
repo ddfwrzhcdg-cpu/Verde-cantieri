@@ -12,14 +12,11 @@
 html,body{
   margin:0;width:100%;height:100%;
   overflow:hidden;overscroll-behavior:none;
-  background:#101713;color:#fff;
+  background:#101713;color:white;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   touch-action:pan-x pan-y;
 }
-body{
-  height:100vh;height:100dvh;
-  display:flex;flex-direction:column;
-}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column}
 header{
   flex:0 0 48px;padding:7px 15px;
   display:flex;justify-content:space-between;align-items:center;
@@ -27,6 +24,7 @@ header{
 }
 .brand{font-size:14px;font-weight:800;letter-spacing:1px}
 .sub{font-size:9px;color:#a8b8aa;margin-top:2px;letter-spacing:1px}
+.version{font-size:8px;color:#b6d2b9;margin-top:2px}
 #date{font-size:11px;color:#c5d2c7}
 
 main{
@@ -34,32 +32,30 @@ main{
   padding:8px 12px;flex:1;min-height:0;
   display:flex;flex-direction:column;gap:6px;
 }
-.field-label{flex:0 0 auto;font-size:10px;color:#bdcbbf}
+.field-label{font-size:10px;color:#bdcbbf;flex:0 0 auto}
 input[type=text]{
   flex:0 0 38px;width:100%;min-height:38px;
   padding:8px 11px;border-radius:8px;
-  border:1px solid #526456;
-  background:#1b2920;color:white;font-size:15px;outline:none;
+  border:1px solid #526456;background:#1b2920;
+  color:white;font-size:15px;outline:none;
 }
+input:disabled{opacity:.7}
 input::placeholder{color:#9eada1}
 
 .camera-wrap{
   position:relative;flex:1;min-height:0;width:100%;
   background:#000;border-radius:11px;overflow:hidden;
-  isolation:isolate;
 }
 video{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center;
-  display:block;transform-origin:center;
+  object-fit:cover;object-position:center;display:block;
 }
 .camera-message{
-  position:absolute;inset:0;
-  display:flex;align-items:center;justify-content:center;
+  position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;
   color:#cbd5cd;font-size:13px;text-align:center;
   padding:20px;background:#101713;
 }
-
 .zoom-area{flex:0 0 auto}
 .zoom-presets{display:flex;justify-content:center;gap:10px}
 button{
@@ -76,21 +72,22 @@ input[type=range]{
   display:block;width:100%;height:15px;
   margin:2px 0 0;padding:0;accent-color:#b6d2b9;
 }
-.zoom-label{text-align:center;color:#bdcbbf;font-size:10px;margin-top:0}
+.zoom-label{text-align:center;color:#bdcbbf;font-size:10px}
 
 .controls{
   flex:0 0 61px;display:flex;align-items:center;
-  justify-content:center;gap:25px;
+  justify-content:center;gap:20px;
 }
 .shutter{
   width:59px;height:59px;border-radius:50%;
-  background:#fff;border:5px solid #718477;
-  box-shadow:0 0 0 2px #fff;padding:0;
+  background:white;border:5px solid #718477;
+  box-shadow:0 0 0 2px white;padding:0;
 }
-.secondary{background:#293a2e;color:white;min-width:85px}
-.primary{background:#b6d2b9;color:#142017}
+.secondary{background:#293a2e;color:white;min-width:75px}
+.primary{background:#b6d2b9;color:#142017;min-width:105px}
 .danger{background:#713d38;color:white}
 button:disabled{opacity:.4;cursor:default}
+.hidden{display:none!important}
 
 .status{
   flex:0 0 auto;background:#1b2920;
@@ -105,7 +102,6 @@ button:disabled{opacity:.4;cursor:default}
   height:100%;width:0;background:#b6d2b9;
   transition:width .2s;
 }
-
 .gallery-heading{
   flex:0 0 auto;display:flex;
   justify-content:space-between;align-items:center;
@@ -123,23 +119,18 @@ button:disabled{opacity:.4;cursor:default}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb .num{
   position:absolute;bottom:2px;left:4px;
-  background:#000b;padding:2px 4px;
-  border-radius:4px;font-size:9px;
+  background:#000b;padding:2px 4px;border-radius:4px;font-size:9px;
 }
 .thumb .state{
   position:absolute;top:2px;right:2px;
-  background:#000b;padding:2px 3px;
-  border-radius:4px;font-size:8px;
+  background:#000b;padding:2px 3px;border-radius:4px;font-size:8px;
 }
-
 #viewer{
-  display:none;position:fixed;inset:0;
-  background:#000;z-index:10;
+  display:none;position:fixed;inset:0;background:#000;z-index:10;
   align-items:center;justify-content:center;flex-direction:column;
 }
 #viewer img{max-width:100%;max-height:80%;object-fit:contain}
 .viewer-actions{display:flex;gap:12px;margin-top:20px}
-.hidden{display:none!important}
 
 @media(max-height:700px){
   header{flex-basis:42px}
@@ -158,6 +149,7 @@ button:disabled{opacity:.4;cursor:default}
   <div>
     <div class="brand">CITTÀ DI VENEZIA</div>
     <div class="sub">VERDE | CANTIERI</div>
+    <div class="version">VERSIONE 2.0</div>
   </div>
   <div id="date"></div>
 </header>
@@ -188,9 +180,10 @@ button:disabled{opacity:.4;cursor:default}
 
   <div class="controls">
     <button class="secondary" onclick="openGallery()">Foto</button>
-    <button class="shutter" id="shutter" aria-label="Scatta fotografia"
-            onclick="takePhoto()"></button>
-    <button class="primary" id="finishButton" onclick="finishSession()">Fine</button>
+    <button class="shutter" id="shutter"
+            aria-label="Scatta fotografia" onclick="takePhoto()"></button>
+    <button class="primary" id="finishButton"
+            onclick="finishSession()">Fine</button>
     <button class="primary hidden" id="newButton"
             onclick="startNewSession()">Nuovo sopralluogo</button>
   </div>
@@ -218,31 +211,28 @@ button:disabled{opacity:.4;cursor:default}
 
 <script>
 const UPLOAD_URL =
-  "https://script.google.com/macros/s/AKfycbxsNZB7lNJGqnhhF1LYpxFp5_9IgKUl2vW1OuuxNZlk276c7liMIAk90OWdm-ZEnloM/exec";
-
+"https://script.google.com/macros/s/AKfycbxsNZB7lNJGqnhhF1LYpxFp5_9IgKUl2vW1OuuxNZlk276c7liMIAk90OWdm-ZEnloM/exec";
 const UPLOAD_TOKEN = "VERDE-CANTIERI-2026-ACCESSO";
 
-const video = document.getElementById("camera");
-const cameraMessage = document.getElementById("cameraMessage");
-const zoomRange = document.getElementById("zoomRange");
+const video=document.getElementById("camera");
+const cameraMessage=document.getElementById("cameraMessage");
+const zoomRange=document.getElementById("zoomRange");
 
-let stream = null;
-let track = null;
-let photos = [];
-let currentPhoto = -1;
-let zoom = 1;
-let uploadQueue = Promise.resolve();
-let sessionActive = true;
-let backgroundPending = 0;
-let backgroundTotal = 0;
-let backgroundCompleted = 0;
-let backgroundErrors = 0;
+let stream=null;
+let track=null;
+let zoom=1;
+let sessionActive=true;
+let currentSession=null;
+let currentPhoto=-1;
+let uploadQueue=Promise.resolve();
 
-document.getElementById("date").textContent =
-  new Date().toLocaleDateString("it-IT");
+let uploadPending=0;
+let uploadTotal=0;
+let uploadFinished=0;
+let uploadErrors=0;
 
 function today(){
-  const d = new Date();
+  const d=new Date();
   return [
     d.getFullYear(),
     String(d.getMonth()+1).padStart(2,"0"),
@@ -250,9 +240,25 @@ function today(){
   ].join("-");
 }
 
+document.getElementById("date").textContent=
+  new Date().toLocaleDateString("it-IT");
+
+function createSession(){
+  return {
+    data:today(),
+    nome:"",
+    photos:[]
+  };
+}
+
+currentSession=createSession();
+
 async function startCamera(){
   try{
-    stream = await navigator.mediaDevices.getUserMedia({
+    cameraMessage.classList.remove("hidden");
+    cameraMessage.textContent="Avvio della fotocamera…";
+
+    stream=await navigator.mediaDevices.getUserMedia({
       audio:false,
       video:{
         facingMode:{ideal:"environment"},
@@ -261,15 +267,15 @@ async function startCamera(){
       }
     });
 
-    video.srcObject = stream;
-    track = stream.getVideoTracks()[0];
+    video.srcObject=stream;
+    track=stream.getVideoTracks()[0];
     await video.play();
 
     cameraMessage.classList.add("hidden");
     updateZoom(zoom);
   }catch(error){
     cameraMessage.classList.remove("hidden");
-    cameraMessage.textContent =
+    cameraMessage.textContent=
       "Impossibile accedere alla fotocamera. Controlla i permessi di Safari.";
   }
 }
@@ -280,6 +286,7 @@ function stopCamera(){
     stream=null;
     track=null;
   }
+  video.srcObject=null;
 }
 
 function updateZoom(value){
@@ -295,9 +302,7 @@ function updateZoom(value){
   });
 
   if(track){
-    const capabilities=track.getCapabilities ?
-      track.getCapabilities() : {};
-
+    const capabilities=track.getCapabilities?track.getCapabilities():{};
     if(capabilities.zoom){
       const hardwareZoom=Math.max(
         capabilities.zoom.min,
@@ -313,13 +318,8 @@ function updateZoom(value){
   }
 }
 
-function setZoom(value){
-  updateZoom(value);
-}
-
-zoomRange.addEventListener("input",e=>{
-  updateZoom(e.target.value);
-});
+function setZoom(value){updateZoom(value)}
+zoomRange.addEventListener("input",e=>updateZoom(e.target.value));
 
 document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
 document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});
@@ -337,31 +337,27 @@ video.addEventListener("touchmove",e=>{
 },{passive:false});
 
 function takePhoto(){
-  if(!sessionActive)return;
-
-  if(!stream || !video.videoWidth){
-    alert("La fotocamera non è ancora pronta.");
+  if(!sessionActive || !stream || !video.videoWidth){
+    alert("La fotocamera non è pronta.");
     return;
   }
 
   const canvas=document.createElement("canvas");
-  const maxWidth=1920;
-  const ratio=Math.min(1,maxWidth/video.videoWidth);
-
+  const ratio=Math.min(1,1920/video.videoWidth);
   canvas.width=Math.round(video.videoWidth*ratio);
   canvas.height=Math.round(video.videoHeight*ratio);
 
-  const ctx=canvas.getContext("2d");
-  ctx.drawImage(video,0,0,canvas.width,canvas.height);
+  canvas.getContext("2d").drawImage(
+    video,0,0,canvas.width,canvas.height
+  );
 
-  const dataUrl=canvas.toDataURL("image/jpeg",0.82);
-  const number=photos.length+1;
-  const filename="FOTO_"+today()+"_"+
-    String(number).padStart(3,"0")+".jpg";
+  const index=currentSession.photos.length+1;
+  const filename="FOTO_"+currentSession.data+"_"+
+    String(index).padStart(3,"0")+".jpg";
 
-  photos.push({
-    dataUrl,
-    filename,
+  currentSession.photos.push({
+    dataUrl:canvas.toDataURL("image/jpeg",0.82),
+    filename:filename,
     status:"in attesa"
   });
 
@@ -372,39 +368,39 @@ function takePhoto(){
 function finishSession(){
   if(!sessionActive)return;
 
+  currentSession.nome=
+    document.getElementById("sopralluogo").value.trim();
+
   sessionActive=false;
 
-  // Fotografie e dati della sessione vengono congelati
-  // prima di avviare gli invii.
-  const session={
-    data:today(),
-    sopralluogo:document.getElementById("sopralluogo").value.trim()
-  };
-
-  const sessionPhotos=photos.slice();
+  // Copia indipendente della sessione: il nuovo sopralluogo
+  // non potrà modificare nome, data o fotografie precedenti.
+  const completedSession=currentSession;
+  const photosToUpload=completedSession.photos.slice();
 
   stopCamera();
 
   cameraMessage.classList.remove("hidden");
-  cameraMessage.textContent=
-    "Sopralluogo terminato. Puoi iniziarne uno nuovo.";
+  cameraMessage.textContent="Sopralluogo terminato.";
 
   document.getElementById("shutter").disabled=true;
   document.getElementById("finishButton").classList.add("hidden");
   document.getElementById("newButton").classList.remove("hidden");
   document.getElementById("sopralluogo").disabled=true;
 
-  if(sessionPhotos.length){
-    backgroundTotal+=sessionPhotos.length;
-    backgroundPending+=sessionPhotos.length;
+  uploadTotal+=photosToUpload.length;
+  uploadPending+=photosToUpload.length;
 
-    // Gli invii partono in sequenza senza bloccare la nuova sessione.
-    sessionPhotos.forEach(photo=>{
-      uploadQueue=uploadQueue.then(
-        ()=>uploadPhoto(photo,session)
-      );
-    });
-  }
+  photosToUpload.forEach(photo=>{
+    uploadQueue=uploadQueue
+      .then(()=>uploadPhoto(photo,completedSession))
+      .catch(error=>{
+        photo.status="errore";
+        uploadPending--;
+        uploadErrors++;
+        updateStatus();
+      });
+  });
 
   updateStatus();
 }
@@ -414,19 +410,17 @@ async function uploadPhoto(photo,session){
   renderGallery();
   updateStatus();
 
-  const base64=photo.dataUrl.split(",")[1];
-
-  const payload={
-    chiave:UPLOAD_TOKEN,
-    data:session.data,
-    sopralluogo:session.sopralluogo,
-    foto:{
-      nome:photo.filename,
-      base64:base64
-    }
-  };
-
   try{
+    const payload={
+      chiave:UPLOAD_TOKEN,
+      data:session.data,
+      sopralluogo:session.nome,
+      foto:{
+        nome:photo.filename,
+        base64:photo.dataUrl.split(",")[1]
+      }
+    };
+
     const body=new URLSearchParams();
     body.append("payload",JSON.stringify(payload));
 
@@ -437,13 +431,13 @@ async function uploadPhoto(photo,session){
     });
 
     photo.status="richiesta inviata";
-    backgroundCompleted++;
+    uploadFinished++;
   }catch(error){
     photo.status="errore";
-    backgroundErrors++;
+    uploadErrors++;
   }
 
-  backgroundPending--;
+  uploadPending--;
   renderGallery();
   updateStatus();
 }
@@ -451,9 +445,10 @@ async function uploadPhoto(photo,session){
 async function startNewSession(){
   if(sessionActive)return;
 
-  photos=[];
+  currentSession=createSession();
   currentPhoto=-1;
   zoom=1;
+  sessionActive=true;
 
   document.getElementById("sopralluogo").value="";
   document.getElementById("sopralluogo").disabled=false;
@@ -462,51 +457,37 @@ async function startNewSession(){
   document.getElementById("finishButton").classList.remove("hidden");
   document.getElementById("shutter").disabled=false;
 
-  sessionActive=true;
-
   renderGallery();
   updateStatus();
-
-  cameraMessage.classList.remove("hidden");
-  cameraMessage.textContent="Avvio della fotocamera…";
 
   await startCamera();
 }
 
 function updateStatus(){
-  const total=photos.length;
-  const pending=photos.filter(p=>
-    p.status==="in attesa" || p.status==="invio"
-  ).length;
+  const count=currentSession.photos.length;
+  document.getElementById("photoCount").textContent=count;
 
-  document.getElementById("photoCount").textContent=total;
-
-  const progress=backgroundTotal
-    ?Math.round(backgroundCompleted/backgroundTotal*100):0;
-
+  const progress=uploadTotal
+    ?Math.round(uploadFinished/uploadTotal*100):0;
   document.getElementById("progressBar").style.width=
     Math.min(100,progress)+"%";
 
-  let message="";
+  let message=sessionActive
+    ?count+" fotografie acquisite in questo sopralluogo."
+    :"Sopralluogo terminato.";
 
-  if(sessionActive){
-    message=total+" fotografie acquisite in questo sopralluogo.";
-  }else{
-    message="Sopralluogo terminato. ";
-  }
-
-  if(backgroundPending>0){
+  if(uploadPending>0){
     message+=" Caricamento in background: "+
-      backgroundPending+" fotografie in attesa.";
-  }else if(backgroundTotal>0){
-    message+=" Invii terminati. Verifica i file su Drive.";
+      uploadPending+" fotografie in coda o in invio.";
+  }else if(uploadTotal>0){
+    message+=" Invii completati. Verifica i file su Drive.";
   }
 
-  if(backgroundErrors>0){
-    message+=" Errori di rete: "+backgroundErrors+".";
+  if(uploadErrors>0){
+    message+=" Errori di invio: "+uploadErrors+".";
   }
 
-  if(!total && !backgroundPending && !backgroundTotal){
+  if(sessionActive && count===0 && uploadPending===0){
     message="Fotocamera pronta. Nessuna foto acquisita.";
   }
 
@@ -517,7 +498,7 @@ function renderGallery(){
   const gallery=document.getElementById("gallery");
   gallery.innerHTML="";
 
-  photos.forEach((photo,index)=>{
+  currentSession.photos.forEach((photo,index)=>{
     const item=document.createElement("div");
     item.className="thumb";
 
@@ -541,12 +522,13 @@ function renderGallery(){
     gallery.appendChild(item);
   });
 
-  document.getElementById("photoCount").textContent=photos.length;
+  document.getElementById("photoCount").textContent=
+    currentSession.photos.length;
   gallery.scrollLeft=gallery.scrollWidth;
 }
 
 function openGallery(){
-  if(!photos.length){
+  if(!currentSession.photos.length){
     alert("Non hai ancora scattato fotografie.");
     return;
   }
@@ -555,7 +537,8 @@ function openGallery(){
 
 function showViewer(index){
   currentPhoto=index;
-  document.getElementById("viewerImage").src=photos[index].dataUrl;
+  document.getElementById("viewerImage").src=
+    currentSession.photos[index].dataUrl;
   document.getElementById("viewer").style.display="flex";
 }
 
@@ -565,14 +548,13 @@ function closeViewer(){
 
 function deleteCurrent(){
   if(!sessionActive){
-    alert("Il sopralluogo è terminato: le fotografie sono state messe in caricamento.");
+    alert("Il sopralluogo è terminato.");
     return;
   }
-
   if(currentPhoto<0)return;
-  if(!confirm("Eliminare questa fotografia dalla galleria?"))return;
+  if(!confirm("Eliminare questa fotografia?"))return;
 
-  photos.splice(currentPhoto,1);
+  currentSession.photos.splice(currentPhoto,1);
   closeViewer();
   renderGallery();
   updateStatus();
@@ -583,11 +565,10 @@ function clearPhotos(){
     alert("Il sopralluogo è terminato.");
     return;
   }
-
-  if(!photos.length)return;
+  if(!currentSession.photos.length)return;
   if(!confirm("Svuotare la galleria?"))return;
 
-  photos=[];
+  currentSession.photos=[];
   renderGallery();
   updateStatus();
 }
